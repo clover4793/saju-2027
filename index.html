@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 팩폭 사주</title>
+<meta name="description" content="2027 정미년(붉은 양의 해) 만세력 기반 3줄 팩폭 사주. 양력·음력·윤달 자동 변환, 오행 행운 로또 번호 1게임 무료 제공 (재미·참고용)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 정미년 3줄 팩폭 사주">
+<meta property="og:description" content="좋은 말만 하는 사주 말고, 내년 돈복·피할 사람 딱 3줄 팩폭! 음력·윤달 자동 변환 + 무료 행운 로또 1게임.">
+<meta property="og:url" content="https://clover4793.github.io/saju-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#6E140E">
 <style>
   /*
     Three possible worlds:
@@ -62,6 +69,8 @@
     color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
   }
 
@@ -98,11 +107,12 @@
   .hero-title {
     margin: 0;
     font-family: "Hahmlet", serif;
-    font-size: 22px;
+    font-size: clamp(20px, 5.6vw, 24px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.2;
+    line-height: 1.22;
     color: #FFF5E4;
+    word-break: keep-all;
   }
   .hero-sub {
     margin: 3px 0 0;
@@ -118,6 +128,7 @@
     padding: 6px 10px;
     border-radius: 999px;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .slip {
@@ -233,6 +244,30 @@
     transition: transform 0.08s ease;
   }
   .btn-sub:active { transform: scale(0.98); }
+  .btn-sub-primary {
+    border: 0;
+    background: var(--vermilion);
+    color: #FFF8EC;
+    box-shadow: 0 6px 16px rgba(143, 29, 20, 0.22);
+  }
+
+  .btn-another {
+    display: block;
+    width: 100%;
+    margin: 10px auto 0;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--vermilion);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .btn-another:active { opacity: 0.7; }
 
   .notice-tiny {
     margin: 10px 0 0;
@@ -387,7 +422,7 @@
     gap: 10px;
   }
 
-  /* Locked Monetization MVP Block */
+  /* Paywall */
   .paywall {
     margin-top: 16px;
     border-radius: 14px;
@@ -405,6 +440,13 @@
     margin: 6px 0 12px;
     font-size: 13px;
     color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .paywall-note {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: center;
   }
   .btn-pay {
     width: 100%;
@@ -420,14 +462,6 @@
     transition: transform 0.08s ease;
   }
   .btn-pay:active { transform: scale(0.98); }
-  .mvp-metric {
-    margin: 8px 0 0;
-    font-size: 12px;
-    color: var(--ink-muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
 
   /* History */
   .history-list {
@@ -486,6 +520,12 @@
     color: var(--ink-muted);
     line-height: 1.55;
   }
+  .modal-card .btn-sub { margin-bottom: 10px; }
+  .modal-card .btn-sub[aria-pressed="true"] {
+    border-color: var(--vermilion);
+    color: var(--vermilion);
+    background: var(--vermilion-soft);
+  }
   .toast {
     position: fixed;
     left: 50%;
@@ -501,7 +541,10 @@
     pointer-events: none;
     transition: opacity 0.2s ease;
     z-index: 60;
-    white-space: nowrap;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+    line-height: 1.4;
   }
   .toast.show { opacity: 1; }
 
@@ -706,11 +749,11 @@
         <path d="M21 30h6M24 30v4" stroke="#E6B85C" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
       <div>
-        <h1 class="hero-title">2027 정미년 3줄 팩폭 사주</h1>
+        <h1 class="hero-title">2027 정미년<br>3줄 팩폭 사주</h1>
         <p class="hero-sub">붉은 양의 해 · 만세력 기반 팩폭 + 공유 카드</p>
       </div>
     </div>
-    <span class="badge-mvp">시제품</span>
+    <span class="badge-mvp">2027 신년</span>
   </header>
 
   <!-- Left: Input Form -->
@@ -772,7 +815,7 @@
     </div>
 
     <button id="btn-go" class="btn-main" type="button">2027 팩폭 뽑기</button>
-    <p class="notice-tiny">양력·음력(1920~2026, 한국천문연구원 기준)·윤달을 자동 변환하고, 입춘(2월 4일) 기준으로 계산해요. 재미로 보는 시제품이라 투자·중요 결정은 본인 판단으로!</p>
+    <p class="notice-tiny">양력·음력(1920~2026, 한국천문연구원 기준)·윤달을 자동 변환하고, 입춘(2월 4일) 기준으로 계산해요. 재미·참고용 사주이며 투자·중요 결정은 본인 판단으로 해 주세요.</p>
 
     <div id="hist-wrap" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
       <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">최근 뽑아본 기록</span>
@@ -836,28 +879,22 @@
       <div id="lotto-rows" class="lotto-rows"></div>
       <div class="lotto-btns">
         <button id="btn-lotto-free" class="btn-lotto-free" type="button">행운 1게임 (무료)</button>
-        <button id="btn-lotto-paid" class="btn-lotto-paid" type="button">5게임 열기 · 980원</button>
+        <button id="btn-lotto-paid" class="btn-lotto-paid" type="button">5게임 추천 · 980원</button>
       </div>
-      <div class="mvp-metric">
-        <span>5게임 버튼 클릭 테스트</span>
-        <strong id="lotto-pay-count">0회</strong>
-      </div>
-      <p class="lotto-disclaimer">재미·참고용이며, 실제 당첨 확률은 모든 번호 조합이 동일합니다.</p>
+      <p class="lotto-disclaimer">재미·참고용이며, 실제 당첨 확률은 모든 번호 조합이 동일합니다. 정식 오픈 전에는 5게임 추천을 무료 미리보기로 열어 드려요.</p>
     </div>
 
     <div class="actions-row">
+      <button id="btn-share" class="btn-sub btn-sub-primary" type="button">공유하기</button>
       <button id="btn-save-img" class="btn-sub" type="button">결과 카드 저장</button>
-      <a id="btn-ask-pickle" class="btn-sub" href="prompt:2027 팩폭 사주 시제품에서 유료 기능·홍보 방법 다음 단계 같이 정해줘">수익화 다음 단계</a>
     </div>
+    <button id="btn-another" class="btn-another" type="button">다른 사람 사주도 보기 ↑</button>
 
     <div class="paywall">
       <h3 class="paywall-title">🔒 2027 월별 돈복 &amp; 피할 사람 리포트</h3>
-      <p class="paywall-desc">1월~12월 언제 지르고 언제 멈출지, 부업·수익화 잘 붙는 타이밍까지 한 장으로 열어 보기 (실제 출시 시 결제 구간 테스트)</p>
-      <button id="btn-pay" class="btn-pay" type="button">전체 풀이 열기 · 980원 (테스트)</button>
-      <div class="mvp-metric">
-        <span>유료 버튼 클릭 테스트</span>
-        <strong id="pay-count">0회</strong>
-      </div>
+      <p class="paywall-desc">1월~12월 언제 움직이고 언제 아낄지, 일·돈·관계 타이밍을 한 장으로 정리한 리포트예요.</p>
+      <button id="btn-pay" class="btn-pay" type="button">전체 풀이 열기 · 980원</button>
+      <p class="paywall-note">정식 오픈 전에는 실제 결제 없이 미리보기로 안내해 드려요.</p>
     </div>
   </section>
 </div>
@@ -865,9 +902,9 @@
 <!-- In-page Modal -->
 <div id="modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-card">
-    <h3 id="modal-title">결제 구간 테스트 완료!</h3>
-    <p id="modal-body">지금은 시제품 모드라 실제 결제는 되지 않아요.<br>진짜 서비스에선 여기서 <b>카카오페이·토스 980원</b>으로 첫 결제 문턱을 낮추고, 추가 질문·궁합 같은 <b>2,900원 업셀</b>을 붙이는 구조로 마진을 키워요.</p>
-    <p style="font-size:13px;margin-bottom:14px;">💡 <b>실전 팁:</b> 쇼츠·릴스로 '내 일주 팩폭' 영상을 올려 무료 카드를 퍼뜨린 뒤, 클릭률이 잘 나올 때 결제창을 붙이면 개발비 낭비를 확 줄일 수 있어요.</p>
+    <h3 id="modal-title">정식 오픈 준비 중이에요!</h3>
+    <p id="modal-body">지금은 무료 체험 기간이라 실제 결제는 진행되지 않아요.<br>정식 오픈 시 <b>월별 돈복·피할 사람 리포트</b>와 <b>오행 로또 5게임</b>을 가볍게 만나보실 수 있어요.</p>
+    <button id="btn-remind" class="btn-sub" type="button" aria-pressed="false">오픈 알림 찜하기</button>
     <button id="btn-modal-close" class="btn-main" type="button">확인</button>
   </div>
 </div>
@@ -1116,7 +1153,8 @@
 
   const KEY_LAST = "saju_last_input";
   const KEY_HIST = "saju_history";
-  const KEY_PAY_CLICKS = "saju_pay_clicks";
+  const KEY_REMIND = "saju2027_remind";
+  const SHARE_URL = "https://clover4793.github.io/saju-2027/";
 
   const $ = (id) => document.getElementById(id);
   let state = {
@@ -1141,7 +1179,7 @@
     $("inp-tone").value = state.tone;
     setCalUI(state.calType || "solar");
     setFocusUI(state.focus);
-    renderPayCount();
+    renderRemindState();
     renderHistory();
   }
 
@@ -1321,14 +1359,13 @@
     });
   }
 
-  function renderPayCount() {
-    let n = 0;
-    try { n = Number(localStorage.getItem(KEY_PAY_CLICKS) || "0") || 0; } catch(e){}
-    $("pay-count").textContent = n + "회";
-    let ln = 0;
-    try { ln = Number(localStorage.getItem("saju2027_lotto_pay_clicks") || "0") || 0; } catch(e){}
-    const lp = $("lotto-pay-count");
-    if (lp) lp.textContent = ln + "회";
+  function renderRemindState() {
+    const btn = $("btn-remind");
+    if (!btn) return;
+    let saved = false;
+    try { saved = localStorage.getItem(KEY_REMIND) === "1"; } catch(e){}
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.textContent = saved ? "찜해 둔 알림 ✓" : "오픈 알림 찜하기";
   }
 
   // Traditional 하도 오행 숫자 (1~45)
@@ -1384,7 +1421,7 @@
     }
     return [...picked].sort((a, b) => a - b);
   }
-  function renderLottoGames(count, isPaidTest) {
+  function renderLottoGames(count, isPreview) {
     const r = window.__currentResult;
     if (!r) return;
     const el = r.p.element || "수";
@@ -1397,8 +1434,8 @@
     }
     const desc = $("lotto-desc");
     if (desc) {
-      desc.textContent = isPaidTest
-        ? `[테스트 미리보기] ${r.p.dayText} · ${EL_LABEL[el]} 기운 5게임이에요. (실제 출시 시 980원 결제 후 열림)`
+      desc.textContent = isPreview
+        ? `[무료 미리보기] ${r.p.dayText} · ${EL_LABEL[el]} 기운 5게임이에요. (정식 오픈 시 980원)`
         : `${r.p.dayText} · ${EL_LABEL[el]} 행운 숫자(금빛 테두리)를 섞어 가볍게 뽑아 보세요.`;
     }
     const box = $("lotto-rows");
@@ -1421,7 +1458,7 @@
       });
       row.appendChild(lbl);
       row.appendChild(balls);
-      if (isPaidTest) {
+      if (isPreview) {
         const rs = document.createElement("p");
         rs.className = "lotto-reason";
         rs.textContent = `· ${LOTTO_REASONS[i] || "균형 조합"}`;
@@ -1521,9 +1558,9 @@
     ctx.fillText(`행운 색: ${EL_COLOR[r.p.element] || "버건디"}   |   기회 달: ${r.prof.best}   |   피할 달: ${r.prof.watch}`, 140, 1140);
 
     ctx.fillStyle = "#FFF5E4";
-    ctx.font = "24px sans-serif";
+    ctx.font = "22px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("재미로 보는 2027 정미년 팩폭 사주 · 시제품", 540, 1272);
+    ctx.fillText("재미로 보는 2027 정미년 3줄 팩폭 사주  ·  clover4793.github.io/saju-2027", 540, 1272);
 
     const url = c.toDataURL("image/png");
     const a = document.createElement("a");
@@ -1633,12 +1670,81 @@
 
   $("btn-save-img").addEventListener("click", drawShareCard);
 
+  function shortLine(s, max) {
+    const t = String(s || "").trim();
+    return t.length > max ? t.slice(0, max).trimEnd() + "…" : t;
+  }
+
+  async function shareResult() {
+    const r = window.__currentResult;
+    const title = "2027 정미년 3줄 팩폭 사주";
+    const head = r ? `${r.nm}님의 2027 팩폭 사주` : title;
+    const teaser = r
+      ? r.lines.slice(0, 3).map((l, i) => `${i + 1}. ${shortLine(l, 36)}`).join("\n")
+      : "1. 내년 돈복\n2. 피할 사람\n3. 당장 할 처방";
+    const text = `${head}\n${teaser}\n\n👉 내 2027 사주도 3줄로 뽑아보기`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url: SHARE_URL });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+
+    const full = `${text}\n${SHARE_URL}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(full);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = full;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch (e) { copied = false; }
+    }
+    if (copied) {
+      showToast("결과와 링크가 복사됐어요!");
+    } else {
+      showToast("주소창의 링크를 복사해서 공유해 주세요!");
+    }
+  }
+
+  $("btn-share").addEventListener("click", shareResult);
+
+  $("btn-another").addEventListener("click", () => {
+    const inp = $("inp-name");
+    inp.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => { inp.focus(); inp.select(); }, 350);
+    showToast("이름과 생년월일만 바꿔 다시 뽑아보세요!");
+  });
+
+  $("btn-remind").addEventListener("click", () => {
+    let saved = false;
+    try { saved = localStorage.getItem(KEY_REMIND) === "1"; } catch(e){}
+    try {
+      if (saved) localStorage.removeItem(KEY_REMIND);
+      else localStorage.setItem(KEY_REMIND, "1");
+    } catch(e){}
+    renderRemindState();
+    showToast(saved ? "찜을 취소했어요." : "찜해 두었어요! 오픈하면 더 알차게 찾아올게요.");
+  });
+
   $("btn-pay").addEventListener("click", () => {
-    let n = 0;
-    try { n = Number(localStorage.getItem(KEY_PAY_CLICKS) || "0") || 0; } catch(e){}
-    n += 1;
-    try { localStorage.setItem(KEY_PAY_CLICKS, String(n)); } catch(e){}
-    renderPayCount();
     $("modal").classList.add("open");
   });
 
@@ -1653,13 +1759,8 @@
   });
 
   $("btn-lotto-paid").addEventListener("click", () => {
-    let ln = 0;
-    try { ln = Number(localStorage.getItem("saju2027_lotto_pay_clicks") || "0") || 0; } catch(e){}
-    ln += 1;
-    try { localStorage.setItem("saju2027_lotto_pay_clicks", String(ln)); } catch(e){}
-    renderPayCount();
     renderLottoGames(5, true);
-    showToast("테스트 모드: 5게임 미리 열었어요!");
+    showToast("정식 오픈 전이라 5게임을 무료 미리보기로 열었어요!");
   });
 
   loadSaved();
