@@ -733,6 +733,196 @@
     line-height: 1.4;
   }
 
+  /* ===== Top 2-tab switcher (내 2027 사주 / 팩폭 궁합) ===== */
+  .tabs {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 16px;
+    background: rgba(20, 5, 4, 0.34);
+    border: 1px solid var(--brass-line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .tab-btn {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #FFF1DA;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.08s ease, box-shadow 0.18s ease;
+  }
+  .tab-btn:active { transform: scale(0.98); }
+  .tab-btn[aria-selected="true"] {
+    background: linear-gradient(180deg, #F2CE82, var(--gold));
+    color: #2B130F;
+    box-shadow: 0 4px 12px rgba(20, 5, 4, 0.35);
+  }
+  .pane { display: contents; }
+  .pane.hidden { display: none; }
+  .pane:not(.hidden) > .slip { animation: paneIn 0.26s ease both; }
+  @keyframes paneIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pane:not(.hidden) > .slip { animation: none; }
+  }
+
+  /* ===== 팩폭 궁합 ===== */
+  .pane-compat .seg-btn { min-height: 44px; }
+  .me-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px 9px 13px;
+    border-radius: 12px;
+    background: var(--paper-soft);
+    border: 1px dashed var(--brass-line);
+    margin-bottom: 12px;
+  }
+  .me-chip-text {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .mini-edit {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--vermilion);
+    background: var(--paper);
+    color: var(--vermilion);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  .mini-edit:active { transform: scale(0.96); }
+
+  .mbti-block { margin-bottom: 12px; }
+  .mbti-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .mbti-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .mbti-out {
+    font-family: "Hahmlet", serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--vermilion);
+  }
+  .mbti-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mbti-grid .seg { margin-bottom: 0; }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .el-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--gold-ink);
+    background: rgba(230, 184, 92, 0.2);
+    border: 1px solid var(--brass-line);
+  }
+  .axis-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .axis-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink-muted);
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+  }
+  .axis-badge.plus {
+    color: var(--gold-ink);
+    background: rgba(230, 184, 92, 0.2);
+    border-color: var(--brass-line);
+  }
+
+  .score-hero {
+    margin-top: 14px;
+    padding: 16px 14px 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--paper-soft), rgba(230, 184, 92, 0.22));
+    border: 1px solid var(--brass-line);
+    text-align: center;
+  }
+  .score-big {
+    display: block;
+    font-family: "Hahmlet", serif;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--vermilion);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-big.pop { animation: scorePop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+  @keyframes scorePop {
+    0% { transform: scale(0.82); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .score-label {
+    display: block;
+    margin-top: 8px;
+    font-family: "Hahmlet", serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .score-hero .bar { margin-top: 12px; height: 12px; }
+  .score-hero .bar > span { transition: width 0.5s ease; }
+  .compat-keys-title {
+    margin: 16px 0 0;
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .compat-keys-title + .roast-list { margin-top: 8px; }
+
   .hidden { display: none; }
 </style>
 </head>
@@ -756,6 +946,13 @@
     <span class="badge-mvp">2027 신년</span>
   </header>
 
+  <!-- Top 2-tab switcher -->
+  <nav class="tabs" role="tablist" aria-label="사주 / 궁합 탭">
+    <button id="tab-saju" class="tab-btn" role="tab" aria-selected="true" aria-controls="pane-saju" type="button">내 2027 사주</button>
+    <button id="tab-compat" class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-compat" type="button">팩폭 궁합</button>
+  </nav>
+
+  <div id="pane-saju" class="pane" role="tabpanel" aria-labelledby="tab-saju">
   <!-- Left: Input Form -->
   <section class="slip" aria-label="생년월일 입력">
     <h2 class="slip-title">사주 정보 넣기</h2>
@@ -897,6 +1094,131 @@
       <p class="paywall-note">정식 오픈 전에는 실제 결제 없이 미리보기로 안내해 드려요.</p>
     </div>
   </section>
+  </div><!-- /pane-saju -->
+
+  <div id="pane-compat" class="pane pane-compat hidden" role="tabpanel" aria-labelledby="tab-compat">
+    <!-- Left: Compatibility Input -->
+    <section class="slip" aria-label="궁합 정보 입력">
+      <h2 class="slip-title">궁합 볼 상대 넣기</h2>
+      <div class="me-chip">
+        <span id="me-summary" class="me-chip-text">나: 홍길동 (1995-05-05 · 을해년 돼지띠)</span>
+        <button id="btn-edit-me" class="mini-edit" type="button">수정</button>
+      </div>
+
+      <div class="field">
+        <span id="lbl-cmode" style="display:block;font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:6px;">어떤 기준으로 볼까요?</span>
+        <div class="seg" role="group" aria-labelledby="lbl-cmode">
+          <button id="btn-cmode-saju" class="seg-btn" type="button" aria-pressed="true">생일(사주)</button>
+          <button id="btn-cmode-mbti" class="seg-btn" type="button" aria-pressed="false">MBTI</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span style="display:block;font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:6px;">우리 관계는?</span>
+        <div class="chips" role="group" aria-label="관계 선택">
+          <button class="chip" type="button" data-rel="couple" aria-pressed="true">연인 · 커플</button>
+          <button class="chip" type="button" data-rel="crush" aria-pressed="false">썸 · 짝사랑</button>
+          <button class="chip" type="button" data-rel="friend" aria-pressed="false">친구 · 동료</button>
+        </div>
+      </div>
+
+      <!-- Mode A: 생일(사주) -->
+      <div id="cmode-saju">
+        <div class="field">
+          <label for="inp-name2">상대방 이름 또는 닉네임</label>
+          <input id="inp-name2" type="text" maxlength="12" placeholder="예: 짝남 / 그 사람" value="김영희">
+        </div>
+        <div class="field">
+          <label for="inp-date2">상대 생년월일 기준</label>
+          <div class="seg" role="group" aria-label="상대 양력 음력 선택">
+            <button id="btn-cal2-solar" class="seg-btn" type="button" aria-pressed="true">양력</button>
+            <button id="btn-cal2-lunar" class="seg-btn" type="button" aria-pressed="false">음력</button>
+          </div>
+          <input id="inp-date2" type="date" min="1920-01-01" max="2026-12-31" value="1997-08-15">
+          <label id="leap-wrap2" class="leap-row hidden">
+            <input id="inp-leap2" type="checkbox">
+            <span>윤달(閏月) 출생이에요</span>
+          </label>
+          <p id="cal-hint2" class="cal-note">양력 1997-08-15 · 음력 1997-07-13</p>
+          <p id="cal-err2" class="cal-err hidden"></p>
+        </div>
+      </div>
+
+      <!-- Mode B: MBTI -->
+      <div id="cmode-mbti" class="hidden">
+        <div class="mbti-block">
+          <div class="mbti-head">
+            <span class="mbti-title">내 MBTI</span>
+            <span id="mbti-me-out" class="mbti-out">ENFP</span>
+          </div>
+          <div class="mbti-grid" id="mbti-me-grid"></div>
+        </div>
+        <div class="mbti-block">
+          <div class="mbti-head">
+            <span class="mbti-title">상대 MBTI</span>
+            <span id="mbti-other-out" class="mbti-out">INTJ</span>
+          </div>
+          <div class="mbti-grid" id="mbti-other-grid"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span style="display:block;font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:6px;">말투</span>
+        <div class="seg" role="group" aria-label="궁합 말투">
+          <button id="btn-tone2-roast" class="seg-btn" type="button" aria-pressed="true">매운 팩폭</button>
+          <button id="btn-tone2-warm" class="seg-btn" type="button" aria-pressed="false">순한 조언</button>
+        </div>
+      </div>
+
+      <button id="btn-compat-go" class="btn-main" type="button">궁합 팩폭 뽑기</button>
+      <p class="notice-tiny">양력·음력(1920~2026)·윤달 자동 변환과 입춘 기준 일주·띠, 또는 MBTI 4축으로 궁합을 계산해요. 재미·참고용이에요.</p>
+    </section>
+
+    <!-- Right: Compatibility Result -->
+    <section class="slip" aria-label="2027 궁합 결과">
+      <div class="result-head">
+        <div style="min-width:0;">
+          <h2 id="compat-who" class="who">홍길동 × 김영희</h2>
+          <p id="compat-pillar" class="pillar-meta">을해년(돼지띠) · 병신일주 · 불(火) × 정축년(소띠) · 경자일주 · 나무(木)</p>
+        </div>
+        <div id="compat-stamp" class="stamp" aria-hidden="true">상생<br>궁합</div>
+      </div>
+
+      <div id="compat-tags" class="tag-row"></div>
+
+      <div class="badge-row">
+        <span id="compat-el-badge" class="el-badge">나: 불(火) × 상대: 나무(木) → 상생</span>
+        <div id="compat-axis" class="axis-row hidden"></div>
+      </div>
+
+      <div class="score-hero">
+        <span id="compat-score" class="score-big">87%</span>
+        <span id="compat-score-label" class="score-label">자석처럼 끌리는 상생 궁합</span>
+        <div class="bar"><span id="compat-bar" style="width:87%"></span></div>
+      </div>
+
+      <ul id="compat-lines" class="roast-list">
+        <li class="roast-item"><span class="roast-k">1. 둘의 기본 케미</span><p class="roast-v">궁합 팩폭을 뽑으면 여기에 3줄이 나와요.</p></li>
+      </ul>
+
+      <p class="compat-keys-title">2027 정미년 · 둘의 키워드</p>
+      <ul id="compat-keys" class="roast-list"></ul>
+
+      <div class="actions-row">
+        <button id="btn-compat-share" class="btn-sub btn-sub-primary" type="button">궁합 공유하기</button>
+        <button id="btn-compat-save" class="btn-sub" type="button">궁합 카드 저장</button>
+      </div>
+
+      <p id="compat-disclaimer" class="notice-tiny">재미·참고용 궁합이며 실제 관계는 서로의 마음과 대화가 결정해요.</p>
+
+      <div class="paywall">
+        <h3 class="paywall-title">🔒 심화 궁합 &amp; 2027 위기 타이밍 리포트</h3>
+        <p class="paywall-desc">둘 사이가 흔들리는 달과 밀어붙여야 할 달, 갈등 패턴과 화해 타이밍까지 한 장으로 정리한 리포트예요.</p>
+        <button id="btn-pay-compat" class="btn-pay" type="button">전체 궁합 열기 · 2,900원</button>
+        <p class="paywall-note">정식 오픈 전에는 실제 결제 없이 미리보기로 안내해 드려요.</p>
+      </div>
+    </section>
+  </div><!-- /pane-compat -->
 </div>
 
 <!-- In-page Modal -->
@@ -1177,6 +1499,7 @@
     $("inp-leap").checked = !!state.isLeap;
     $("inp-time").value = state.time;
     $("inp-tone").value = state.tone;
+    setToneUI(state.tone);
     setCalUI(state.calType || "solar");
     setFocusUI(state.focus);
     renderRemindState();
@@ -1217,11 +1540,15 @@
     const yBranchIdx = yIdx % 12;
     return {
       yearText: STEMS[yStemIdx] + BRANCHES[yBranchIdx] + "년",
+      yearStem: STEMS[yStemIdx],
+      yearBranch: BRANCHES[yBranchIdx],
       animal: ANIMALS[yBranchIdx],
       beforeIpchun: (m < 2 || (m === 2 && d < 4)),
       dayStem: STEMS[dStemIdx],
       dayStemHj: STEMS_HJ[dStemIdx],
+      dayStemIdx: dStemIdx,
       dayBranch: BRANCHES[dBranchIdx],
+      dayBranchIdx: dBranchIdx,
       dayText: STEMS[dStemIdx] + BRANCHES[dBranchIdx] + "일주",
       dayCode: STEMS[dStemIdx] + BRANCHES[dBranchIdx],
       element: ELEMENTS[dStemIdx]
@@ -1599,6 +1926,973 @@
     return cy;
   }
 
+  // ============================================================
+  //  팩폭 궁합 (생일·사주 / MBTI)
+  // ============================================================
+  const KEY_COMPAT = "saju_compat_input";
+  const MODAL_BODY_SAJU = "지금은 무료 체험 기간이라 실제 결제는 진행되지 않아요.<br>정식 오픈 시 <b>월별 돈복·피할 사람 리포트</b>와 <b>오행 로또 5게임</b>을 가볍게 만나보실 수 있어요.";
+  const MODAL_BODY_COMPAT = "지금은 무료 체험 기간이라 실제 결제는 진행되지 않아요.<br>정식 오픈 시 <b>심화 궁합 &amp; 2027 위기 타이밍 리포트</b>를 가볍게 만나보실 수 있어요.";
+  const REL_LABEL = { couple: "연인 · 커플", crush: "썸 · 짝사랑", friend: "친구 · 동료" };
+
+  let compatMode = "saju";
+  let myMbti = "ENFP";
+  let otherMbti = "INTJ";
+  let compat = { name: "김영희", calType: "solar", date: "1997-08-15", isLeap: false, rel: "couple", generated: false };
+
+  // ---- 오행 상생·상극·비화 ----
+  const EL_GEN = { 목: "화", 화: "토", 토: "금", 금: "수", 수: "목" };
+  const EL_CONTROL = { 목: "토", 토: "수", 수: "화", 화: "금", 금: "목" };
+  function elRelation(a, b) {
+    if (a === b) return { type: "비화", dir: "same" };
+    if (EL_GEN[a] === b) return { type: "상생", dir: "give" };
+    if (EL_GEN[b] === a) return { type: "상생", dir: "take" };
+    if (EL_CONTROL[a] === b) return { type: "상극", dir: "beat" };
+    return { type: "상극", dir: "lose" };
+  }
+
+  // ---- 연지(띠) 삼합·육합·충·일반 ----
+  const SAMHAP = [["자", "진", "신"], ["해", "묘", "미"], ["인", "오", "술"], ["사", "유", "축"]];
+  const YUKHAP = { 자: "축", 축: "자", 인: "해", 해: "인", 묘: "술", 술: "묘", 진: "유", 유: "진", 사: "신", 신: "사", 오: "미", 미: "오" };
+  const CHUNG = { 자: "오", 오: "자", 축: "미", 미: "축", 인: "신", 신: "인", 묘: "유", 유: "묘", 진: "술", 술: "진", 사: "해", 해: "사" };
+  function branchRelation(a, b) {
+    if (a === b) return "같은 띠";
+    if (SAMHAP.some(g => g.indexOf(a) >= 0 && g.indexOf(b) >= 0)) return "삼합";
+    if (YUKHAP[a] === b) return "육합";
+    if (CHUNG[a] === b) return "충";
+    return "일반";
+  }
+
+  const SAJU_REL_IDX = { couple: 2, crush: 0, friend: 1 };
+  function sajuCompatScore(a, b, elType, brRel, rel) {
+    const base = elType === "상생" ? 80 : elType === "비화" ? 72 : 66;
+    const brAdj = { "삼합": 10, "육합": 8, "같은 띠": 4, "일반": 1, "충": -7 }[brRel];
+    const relAdj = rel === "couple" ? 2 : rel === "friend" ? 1 : 0;
+    const seed = ((a.dayBranchIdx + b.dayBranchIdx * 3 + a.dayStemIdx * 5 + b.dayStemIdx * 7 + (SAJU_REL_IDX[rel] || 0) * 11) % 9 + 9) % 9 - 4;
+    return Math.max(58, Math.min(96, base + (brAdj === undefined ? 1 : brAdj) + relAdj + seed));
+  }
+  function sajuCompatLabel(elType, brRel) {
+    if (elType === "상생") return "자석처럼 끌리는 상생 궁합";
+    if (elType === "비화") return "편안한 동지 비화 궁합";
+    if (brRel === "삼합" || brRel === "육합") return "겉은 티격태격 속은 찰떡";
+    return "불꽃 튀는 밀당 상극";
+  }
+
+  // ---- 생일(사주) 3줄 궁합: [관계유형][관계][말투] ----
+  const COMPAT_LINES = {
+    "상생": {
+      couple: {
+        roast: [
+          "둘이 붙어 있으면 기가 서로를 살려줘서 텐션은 좋은데, 한쪽이 과하게 퍼주고 다른 쪽이 당연해지는 구도가 생기기 쉬움.",
+          "싸워도 오래 못 감. 한쪽이 먼저 손 내밀면 금방 풀리니까 자존심 세우다가 시간만 까먹지 말 것.",
+          "2027년엔 같이 돈 쓰는 계획부터 투명하게! '왜 나만 아껴?' 서운함이 불씨 되기 전에 통장 룰 한 줄 정하기."
+        ],
+        warm: [
+          "서로의 기운이 자연스럽게 채워 주는 다정한 관계예요. 함께 있을수록 마음이 편안해지고 에너지가 살아나요.",
+          "작은 배려가 쌓일수록 관계가 깊어지는 해예요. 고마운 마음은 그때그때 짧게라도 표현해 보세요.",
+          "2027년에는 함께 쓰는 돈과 시간을 미리 이야기해 두면 서운함 없이 더 안정적으로 가까워질 수 있어요."
+        ]
+      },
+      crush: {
+        roast: [
+          "첫인상부터 플러팅 통하는 상생 궁합. 근데 한쪽이 너무 호의적이라 상대가 '이미 내 거 아니야?' 하고 안달이 빠질 위험.",
+          "연락 텀에 목숨 걸면 지는 거. 그 사람은 호감 있는데 속도감은 네가 조절해야 함.",
+          "2027년엔 고백 타이밍 잘못 잡으면 분위기만 어색해짐. 확신 없이 밀어붙이지 말고 신호 꼭 두 번 확인."
+        ],
+        warm: [
+          "서로 좋은 기운을 주고받는 설레는 궁합이에요. 대화가 편하게 이어지고 호감이 자연스럽게 커져요.",
+          "상대의 속도도 배려하면서 조금씩 마음의 온도를 맞춰 가면 좋아요.",
+          "2027년에는 확신 없는 밀어붙이기보다 편안한 대화를 쌓다가 자연스러운 타이밍을 만들어 보세요."
+        ]
+      },
+      friend: {
+        roast: [
+          "같이 있으면 아이디어가 막 터지는데, 실행은 둘 다 남한테 미루는 조합. 의욕만 불타다 끝나기 쉬움.",
+          "부탁하면 잘 들어주지만, 한 명이 너무 많이 챙기면 재미없어짐. 거절도 연습하기.",
+          "2027년엔 같이 돈 걸고 하는 일은 사적으로 덮지 말고, 역할·수익부터 글로 정리하기."
+        ],
+        warm: [
+          "서로 부족한 부분을 자연스럽게 채워 주는 좋은 궁합이에요. 함께할수록 시너지가 나요.",
+          "고마웠던 일은 말로 한 번 더 표현해 주면 우정이 오래가요.",
+          "2027년에는 함께 무언가를 한다면 역할을 미리 나눠 두면 편하게 오래 갈 수 있어요."
+        ]
+      }
+    },
+    "상극": {
+      couple: {
+        roast: [
+          "끌림은 미쳤는데 같이 있으면 서로 건드리는 포인트가 딱 있어서 티격태격. 근데 그게 재미라 끊기도 어려움.",
+          "한쪽은 밀면 다른 쪽은 더 세게 미는 힘싸움. 이기려고 말 꺼내는 순간 둘 다 지는 거임.",
+          "2027년엔 유독 화기 오르는 달이 있으니 큰 지출·약속 변경은 그날 하지 말고 하루 묵혀 두고 결정하기."
+        ],
+        warm: [
+          "서로 다른 기운이라 부딪칠 때가 있지만, 그만큼 서로에게 배울 점이 많은 관계예요.",
+          "말이 날카로워지기 전에 한 박자 쉬어 가면 다툼이 오히려 애정 확인으로 바뀌어요.",
+          "2027년에는 중요한 결정을 그날 바로 정하지 말고 하루 여유를 두면 관계가 훨씬 안정돼요."
+        ]
+      },
+      crush: {
+        roast: [
+          "당기는 힘은 10점 만점인데 사귀면 사사건건 부딪힐 상극. 지금은 밀당이 꿀잼이라도 연락 빈도로 서운해 하면 바로 식음.",
+          "그 사람의 관심이 '나만' 향한 건지 호기심인지 구분부터. 성급하게 감정 이입하면 손해 보는 쪽은 너임.",
+          "2027년엔 썸길 것 같다가 멀어지는 달이 있음. 연락이 뜸한 달엔 질문을 바꿔서 가볍게 한 번만 밀어보기."
+        ],
+        warm: [
+          "서로 다른 매력에 끌림이 큰 궁합이에요. 다만 기대와 현실 사이 간격을 조금 넉넉히 두면 편해요.",
+          "애매한 순간에는 추측보다 가볍게 물어보는 편이 마음이 덜 다쳐요.",
+          "2027년에는 관계의 이름보다 서로의 호흡을 맞춰 보는 데 집중하면 흐름이 자연스럽게 열려요."
+        ]
+      },
+      friend: {
+        roast: [
+          "티격태격하며 노는 재미는 최곤데, 중요한 순간에 의견이 정면 충돌. 이기는 싸움보다 오래 가는 친구가 이득.",
+          "남에게는 둘 다 순한데 서로에게만 직설적으로 변함. 그게 정인지 함부로 굴어도 되는 건지 구분 필요.",
+          "2027년엔 같이 일·돈 엮으면 서운함이 커지니 공적인 부탁은 문자로 남기기."
+        ],
+        warm: [
+          "표현 방식이 달라 가끔 엇갈리지만, 솔직하게 말할 수 있는 사이예요.",
+          "다름을 인정하면 오히려 서로의 시야를 넓혀 주는 관계가 돼요.",
+          "2027년에는 중요한 부탁을 할 땐 말로만 하지 말고 글로 한 번 정리해 두면 좋아요."
+        ]
+      }
+    },
+    "비화": {
+      couple: {
+        roast: [
+          "둘이 너무 닮아서 기분 좋을 땐 찰떡인데, 삐질 땐 둘 다 못 굽혀서 냉전이 길어짐. 닮은 고집이 최대 복병.",
+          "서로 '알아서 하겠지' 하고 미루다가 서운함이 쌓이는 타입. 말 안 하면 그 사람은 진짜 모름.",
+          "2027년엔 같은 판단 실수를 두 번 하기 쉬우니 결정 전에 꼭 다른 사람 한 명 의견 듣기."
+        ],
+        warm: [
+          "닮은 결이라 편하고 편안한 관계예요. 서로의 마음을 이해하는 속도가 빨라요.",
+          "둘 다 참는 쪽이라 서운함을 쌓기 쉬워요. 작은 감정일수록 그때 말해 주면 더 가까워져요.",
+          "2027년에는 큰 결정을 내리기 전에 서로의 이유를 한 번씩 차분히 들어 주면 좋아요."
+        ]
+      },
+      crush: {
+        roast: [
+          "둘이 은근히 똑같아서 먼저 연락 안 하는 것도 똑같음. 서로 '나 좋아하는 거 맞나?' 하면서 시간만 가는 중.",
+          "취향은 찰떡인데 표현이 서툴러서 호감이 친구로 굳어지기 딱 좋은 구도. 한 번은 누가 굴러가야 굴러감.",
+          "2027년엔 장난으로 두드리다 흐지부지될 수 있음. 분위기 있을 때 진심 한 마디 딱 꺼내기."
+        ],
+        warm: [
+          "마음이 통하는 부분이 많은 편안한 인연이에요. 대화할수록 익숙하고 안심이 되는 사이죠.",
+          "먼저 가볍게 안부를 건네는 것만으로도 관계가 한 걸음 나아갈 수 있어요.",
+          "2027년에는 자연스럽게 마음을 표현할 수 있는 순간을 한 번쯤 만들어 보세요."
+        ]
+      },
+      friend: {
+        roast: [
+          "코드가 너무 닮아서 둘 다 'ㅋㅋ'만 치다 대화 끝남. 진짜 속마음은 하나도 안 꺼내서 가끔 서운함.",
+          "같이 있으면 편한데, 둘 다 같은 1등한테 두 다리 걸치고 또 같은 실수를 공유하기.",
+          "2027년엔 둘 다 계획만 짜다 끝날 수 있으니, 이번엔 한 사람이 날짜·역할을 정해서 밀고 나가기."
+        ],
+        warm: [
+          "같은 결이라 함께 있으면 편하고 오래가는 우정이에요.",
+          "비슷한 마음이라 서로의 상황을 잘 이해해 주는 편이에요.",
+          "2027년에는 미뤄 둔 계획 하나를 실제 날짜로 정해 실행해 보세요."
+        ]
+      }
+    }
+  };
+
+  const COMPAT_KEYS = {
+    "상생": {
+      good: "5월·6월 — 같이 시작한 일이 탄력받는 달",
+      watch: "한쪽이 퍼주고 다른 쪽이 당연해지는 순간 — 큰 지출·큰 부탁은 둘이 한 번 더 확인",
+      mission: {
+        couple: "6월 전에 둘만의 작은 목표 하나 같이 끝내기",
+        crush: "상대가 좋아하는 것 하나 배워서 자연스러운 대화 주제 만들기",
+        friend: "같이 해보고 싶던 일 하나를 이번 달 안에 실제로 시작하기"
+      }
+    },
+    "상극": {
+      good: "3월·10월 — 서로 다른 매력이 빛을 발하는 달",
+      watch: "6월·9월 — 말 한마디가 불씨가 되기 쉬움. 감정 올라온 날의 문자·통화는 잠깐 미루기",
+      mission: {
+        couple: "화날 때 3초 멈추고 '나는 ~라서 서운했어'로 한 번만 말하기",
+        crush: "애매한 신호는 추측하지 말고 가볍게 한 번 물어보기",
+        friend: "서운한 일은 쌓아 두지 말고 그날 가볍게 농담처럼 꺼내기"
+      }
+    },
+    "비화": {
+      good: "4월·11월 — 취향과 생각이 잘 맞아 대화가 즐거운 달",
+      watch: "둘 다 '알아서 하겠지' 하고 미루다 서운함이 쌓이기 쉬움",
+      mission: {
+        couple: "매달 마지막 주에 30분, 둘의 계획·지출 같이 점검하기",
+        crush: "장난 대화에 한 번은 진심을 담아 마음을 표현하기",
+        friend: "미뤄 둔 약속 하나를 날짜 정해 꼭 지키기"
+      }
+    }
+  };
+
+  // ---- MBTI ----
+  const MBTI_AXES = [["E", "I"], ["N", "S"], ["T", "F"], ["J", "P"]];
+  const MBTI_NICK = {
+    ISTJ: "원칙파 관리자", ISFJ: "다정한 수호자", INFJ: "통찰력 있는 조언자", INTJ: "냉철한 설계자",
+    ISTP: "장인형 실전가", ISFP: "감성 예술가", INFP: "이상주의 몽상가", INTP: "호기심 분석가",
+    ESTP: "즉흥적 승부사", ESFP: "흥부자 엔터테이너", ENFP: "불꽃 아이디어뱅크", ENTP: "재치있는 토론러",
+    ESTJ: "현실파 총괄 매니저", ESFJ: "살뜰한 분위기 메이커", ENFJ: "따뜻한 리더", ENTJ: "밀어붙이는 지휘관"
+  };
+  function pairKey(a, b) { return [a, b].sort().join("|"); }
+  const MBTI_GOLDEN = new Set([
+    ["ENFP", "INTJ"], ["INFJ", "ENTP"], ["ISFJ", "ESFP"], ["ENFJ", "INFP"],
+    ["ENTJ", "INTP"], ["ESTJ", "ISTP"], ["ESFJ", "ISFP"], ["ISTJ", "ESTP"]
+  ].map(p => pairKey(p[0], p[1])));
+
+  function mbtiCompat(my, other) {
+    const a = my.split(""), b = other.split("");
+    let score = 60;
+    const axes = [];
+    const eiDiff = a[0] !== b[0];
+    score += eiDiff ? 10 : (a[0] === "I" ? 5 : 4);
+    axes.push({ text: `에너지(${a[0]}×${b[0]})`, plus: eiDiff });
+    const nsSame = a[1] === b[1];
+    score += nsSame ? 11 : 3;
+    axes.push({ text: `감각/직관(${a[1]}×${b[1]})`, plus: nsSame });
+    const tfDiff = a[2] !== b[2];
+    score += tfDiff ? 9 : 4;
+    axes.push({ text: `판단(${a[2]}×${b[2]})`, plus: tfDiff });
+    const jpDiff = a[3] !== b[3];
+    score += jpDiff ? 8 : 3;
+    axes.push({ text: `생활(${a[3]}×${b[3]})`, plus: jpDiff });
+
+    let shared = 0;
+    for (let i = 0; i < 4; i++) if (a[i] === b[i]) shared++;
+    const sameType = shared === 4;
+    const golden = MBTI_GOLDEN.has(pairKey(my, other));
+    if (golden) score += 4;
+    else if (sameType) score += 7;
+    else if (shared === 3) score += 4;
+    else if (shared === 0) score -= 22;
+    else if (shared === 1) score -= 7;
+
+    let seed = 0;
+    for (let i = 0; i < 4; i++) seed += my.charCodeAt(i) + other.charCodeAt(i);
+    score += seed % 3;
+    score = Math.max(60, Math.min(97, score));
+
+    const level = score >= 88 ? "high" : score >= 78 ? "mid" : "low";
+    let label;
+    if (level === "high") label = golden ? "천생연분급 황금 케미" : "톱니처럼 맞물리는 찰떡 케미";
+    else if (level === "mid") label = sameType ? "같은 유형 동지 케미" : "편안하게 오래가는 무난 케미";
+    else label = "부딪히지만 묘하게 끌리는 티격 케미";
+    const stamp = level === "high" ? "찰떡" : level === "mid" ? "무난" : "티격";
+    return { score, axes, shared, golden, sameType, level, label, stamp };
+  }
+
+  // ---- MBTI 3줄 궁합: [시너지등급][관계][말투] ----
+  const MBTI_LINES = {
+    high: {
+      couple: {
+        roast: [
+          "둘이 붙어 있으면 서로 톱니처럼 맞물려서 주변에서 '또 둘이냐' 소리 듣는 조합. 단점은 서로 너무 잘 맞아서 현실 챙기는 사람이 사라짐.",
+          "연락·취향·유머 코드까지 겹쳐서 싸워도 금방 웃음 나옴. 근데 그만큼 서로를 당연하게 여기다 고마움 표현을 까먹음.",
+          "2027년엔 같이 크게 지르기 전에 통장부터 확인! 설렘으로 결정하고 후회하는 건 둘 중 한 명이 꼭 함."
+        ],
+        warm: [
+          "서로의 부족한 부분을 자연스럽게 채워 주는 찰떡 궁합이에요. 함께 있을 때 편안함이 커요.",
+          "말이 잘 통하고 취향도 닮아서 함께하는 시간이 즐거운 관계예요.",
+          "2027년에는 고마운 마음을 작게라도 자주 표현하고, 큰 지출은 함께 한 번 더 점검해 보세요."
+        ]
+      },
+      crush: {
+        roast: [
+          "대화만 해도 텐션이 맞아서 '이 사람 내 사람인가?' 소리 나오는 조합. 근데 너무 들떠서 상대를 이상화하는 건 금물.",
+          "썸인데 이미 다 아는 사이처럼 편해지기 시작하면 상대가 설렘을 잃을 수 있음. 밀당 한 스푼은 필요.",
+          "2027년엔 고백 각 나오는 달이 있으니 분위기 좋을 때 일찍 확실하게 말하기. 눈치만 보다 흐지부지됨."
+        ],
+        warm: [
+          "대화가 잘 통하고 호감이 자연스럽게 커지는 설레는 궁합이에요.",
+          "서로의 페이스를 존중하면서 조금씩 마음을 확인해 가면 좋아요.",
+          "2027년에는 분위기가 좋은 순간에 솔직하게 마음을 표현해 보세요."
+        ]
+      },
+      friend: {
+        roast: [
+          "두 명이 모이면 아이디어가 폭주 트랙. 근데 계획대로 끝내는 건 둘 다 약해서 시작만 화려함.",
+          "말이 통해서 수다 떨다 밤새는 조합. 서로 할 말은 다 해서 뒤끝은 없는데 일은 안 굴러감.",
+          "2027년엔 같이 돈·일 엮을 때 역할을 글로 못 박기. '알아서 하겠지'가 서운함 부른다."
+        ],
+        warm: [
+          "생각이 잘 통하고 함께 있으면 에너지가 솟는 좋은 궁합이에요.",
+          "서로의 장점을 잘 살려 주는 관계라 같이 하면 시너지가 커요.",
+          "2027년에는 같이하는 일에 역할을 나눠 두면 더 오래 즐겁게 이어갈 수 있어요."
+        ]
+      }
+    },
+    mid: {
+      couple: {
+        roast: [
+          "무난하게 편한데 가끔 '왜 저렇게 생각하지?' 싶은 구간이 있음. 근데 크게 부딪히지 않아서 그냥 넘어가는 게 함정.",
+          "서로 다르게 배려한다고 하는 말이 어긋날 때 서운함이 쌓임. 말 꺼내기 전에 통역 한 번 필요한 조합.",
+          "2027년엔 어색한 주제일수록 미루지 말고 초반에 꺼내기. 나중에 꺼내면 체력 2배 소모."
+        ],
+        warm: [
+          "서로 다른 부분을 조금씩 맞춰 가며 편안하게 오래 갈 수 있는 궁합이에요.",
+          "작은 오해는 그때그때 가볍게 확인하면 쌓이지 않아요.",
+          "2027년에는 꺼내기 어려운 이야기일수록 이른 시기에 차분히 나눠 보세요."
+        ]
+      },
+      crush: {
+        roast: [
+          "호감은 있는데 '친구인지 썸인지' 애매한 구간이 길어질 수 있음. 그 선을 넘는 건 용기 있는 쪽 몫.",
+          "상대는 관심 보이는데 표현이 오락가락하면 너만 혼자 상상으로 연애 중일 수 있음. 확인 사살 필수.",
+          "2027년엔 연락 빈도로 기분이 오르락내리락하는 달이 있음. 한 번 물어보고 깔끔하게 결론 내리기."
+        ],
+        warm: [
+          "편하게 다가갈 수 있고 호감을 키우기 좋은 궁합이에요.",
+          "조급해하지 않고 대화를 쌓으면 자연스럽게 가까워질 수 있어요.",
+          "2027년에는 상대의 신호를 한 번쯤 가볍게 확인해 보면 마음이 편해져요."
+        ]
+      },
+      friend: {
+        roast: [
+          "편하게 노는 사이인데 가끔 '쟤는 왜 저러지?' 싶은 순간이 옴. 근데 말 안 하고 쌓아 두면 나중에 터짐.",
+          "부탁은 잘 들어주는데 서로 '당연한 거'로 굳어질 때 있음. 가끔은 노라고 말하기.",
+          "2027년엔 같이 계획한 약속이 흐지부지되기 쉬우니 날짜 잡으면 알림 설정까지 하기."
+        ],
+        warm: [
+          "편안하게 오래 갈 수 있는 궁합이에요. 서로의 다름을 조금만 배려하면 좋아요.",
+          "작은 서운함은 가볍게 말해 두면 오래 좋은 관계로 남아요.",
+          "2027년에는 약속을 잡으면 한 번 더 확인해서 서로를 배려해 보세요."
+        ]
+      }
+    },
+    low: {
+      couple: {
+        roast: [
+          "정반대라서 처음엔 서로한테 없는 게 너무 매력적임. 근데 같이 살면 연락 패턴·계획·정리부터 티격태격.",
+          "서로 바꾸려 들면 100% 싸움. 좋아하는 이유가 바로 다른 점인데 그걸 극복 대상으로 보는 게 모순임.",
+          "2027년엔 유독 부딪히는 달이 있으니 큰 약속·지출 변경은 감정 올라온 날 피해서 결정하기."
+        ],
+        warm: [
+          "서로의 반대 기질이 강하게 끌리는 궁합이에요. 다름을 인정하면 배울 게 많은 관계예요.",
+          "기대하는 방식을 말로 설명해 주면 오해가 크게 줄어요.",
+          "2027년에는 생활 리듬과 연락 방식을 미리 맞춰 두면 훨씬 편안해져요."
+        ]
+      },
+      crush: {
+        roast: [
+          "태생이 정반대라 끌림도 강하지만 대화 템포부터 어긋날 수 있음. 설렘이 식으면 바로 '우리 안 맞나?' 생각 듦.",
+          "상대의 무관심을 쿨한 매력으로 착각하기 쉬운 구도. 답장 속도는 그냥 솔직하게 해석하기.",
+          "2027년엔 밀면 밀수록 멀어지는 달이 있음. 한 발 물러서서 상대가 다가오게 여유 두기."
+        ],
+        warm: [
+          "서로 다른 매력에 끌리는 만큼, 이해하려는 노력이 중요한 궁합이에요.",
+          "추측보다는 가볍게 물어보는 대화가 서로를 더 가깝게 해요.",
+          "2027년에는 서두르지 말고 상대의 리듬을 살펴보며 천천히 다가가 보세요."
+        ]
+      },
+      friend: {
+        roast: [
+          "사고방식이 정반대라 여행·모임 계획만 세우면 바로 의견 충돌. 근데 그게 오히려 에너지 되는 조합임.",
+          "너는 즉흥, 상대는 계획. 같이 놀면 한 명은 필요 이상으로 긴장해서 다음에 안 부르게 됨.",
+          "2027년엔 같이 돈 엮지 말고 각자 내는 걸로 깔끔하게! 역할 분담을 말로 정하고 시작하기."
+        ],
+        warm: [
+          "서로 다른 시선을 배울 수 있는 궁합이에요. 다름이 큰 힘이 되기도 해요.",
+          "계획을 세울 때 서로의 방식을 하나씩 나눠 맡으면 훨씬 수월해요.",
+          "2027년에는 각자 편한 방식으로 맡을 부분을 나눠 보세요."
+        ]
+      }
+    }
+  };
+
+  const MBTI_KEYS = {
+    high: {
+      good: "5월·10월 — 같이 계획한 일이 술술 풀리는 달",
+      watch: "너무 잘 맞아서 서로의 경계를 당연하게 여기기 쉬움 — 각자 혼자만의 시간도 챙겨 주기",
+      mission: {
+        couple: "2027년 안에 둘만의 새로운 취미나 여행 하나 같이 시작하기",
+        crush: "공통점 하나를 계기로 자연스럽게 다음 약속 잡기",
+        friend: "같이 해보고 싶던 도전 하나를 2027년 안에 끝내기"
+      }
+    },
+    mid: {
+      good: "4월·9월 — 대화가 유독 잘 통하는 달",
+      watch: "다르게 해석하는 부분을 '알아서 알겠지' 하고 넘기기 — 한 번 더 확인해 주기",
+      mission: {
+        couple: "한 달에 한 번 30분, 서운했던 점 없이 서로 근황 나누기",
+        crush: "상대가 좋아하는 것 하나 물어보고 같이 해보기",
+        friend: "요즘 근황을 가볍게 물어보는 연락 한 번 더 하기"
+      }
+    },
+    low: {
+      good: "3월·11월 — 서로 다른 점이 매력으로 보이는 달",
+      watch: "6월·8월 — 생활 리듬·연락 방식 차이로 서운함이 싹트기 쉬움. 기대를 말로 설명하기",
+      mission: {
+        couple: "서로의 규칙 하나씩만 양보해 주는 '평화 조약' 만들기",
+        crush: "상대의 속도를 재촉하지 말고 한 번 더 여유 있게 다가가기",
+        friend: "의견이 갈리면 '그럴 수 있지'로 한 번 웃고 넘기기"
+      }
+    }
+  };
+
+  // ---- 궁합 공통 유틸 ----
+  function getSolarFrom(st) {
+    if (!st || !st.date) return { error: "생년월일을 확인해 주세요." };
+    if (st.calType === "lunar") {
+      const [ly, lm, ld] = String(st.date).split("-").map(Number);
+      if (!ly || !lm || !ld) return { error: "생년월일을 확인해 주세요." };
+      const conv = lunarToSolar(ly, lm, ld, !!st.isLeap);
+      if (conv.error) return { error: conv.error };
+      return { solarStr: conv.solarStr, note: conv.note };
+    }
+    const l = solarToLunarText(st.date);
+    return { solarStr: st.date, note: l ? `양력 ${st.date} · ${l}` : `양력 ${st.date}` };
+  }
+
+  function syncStateFromForm() {
+    state.name = $("inp-name").value.trim() || "홍길동";
+    state.date = $("inp-date").value || state.date;
+    state.isLeap = state.calType === "lunar" ? $("inp-leap").checked : false;
+    state.time = $("inp-time").value;
+    state.tone = $("inp-tone").value;
+  }
+
+  function refreshMeSummary() {
+    const el = $("me-summary");
+    if (!el) return;
+    const nm = (state.name || "홍길동").trim() || "홍길동";
+    const my = getSolarFrom(state);
+    if (my.error) { el.textContent = `나: ${nm} (생년월일 확인 필요)`; return; }
+    const p = calcPillars(my.solarStr);
+    el.textContent = `나: ${nm} (${my.solarStr} · ${p.yearText} ${p.animal})`;
+  }
+
+  function setToneUI(tone) {
+    state.tone = tone === "warm" ? "warm" : "roast";
+    $("inp-tone").value = state.tone;
+    const r = $("btn-tone2-roast"), w = $("btn-tone2-warm");
+    if (r) r.setAttribute("aria-pressed", state.tone === "roast" ? "true" : "false");
+    if (w) w.setAttribute("aria-pressed", state.tone === "warm" ? "true" : "false");
+  }
+
+  function setRelUI(rel) {
+    compat.rel = REL_LABEL[rel] ? rel : "couple";
+    document.querySelectorAll(".chip[data-rel]").forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.rel === compat.rel ? "true" : "false");
+    });
+  }
+
+  function refreshCompatCalUI() {
+    $("btn-cal2-solar").setAttribute("aria-pressed", compat.calType === "solar" ? "true" : "false");
+    $("btn-cal2-lunar").setAttribute("aria-pressed", compat.calType === "lunar" ? "true" : "false");
+    $("leap-wrap2").classList.toggle("hidden", compat.calType !== "lunar");
+    if (compat.calType !== "lunar") $("cal-err2").classList.add("hidden");
+    updatePartnerPreview();
+  }
+
+  function updatePartnerPreview() {
+    const hint = $("cal-hint2"), err = $("cal-err2");
+    err.classList.add("hidden");
+    hint.classList.add("hidden");
+    if (!compat.date) return;
+    if (compat.calType === "lunar") {
+      const [ly, lm, ld] = compat.date.split("-").map(Number);
+      const conv = lunarToSolar(ly, lm, ld, !!compat.isLeap);
+      if (conv.error) { err.textContent = conv.error; err.classList.remove("hidden"); return; }
+      hint.textContent = conv.note;
+      hint.classList.remove("hidden");
+    } else {
+      const l = solarToLunarText(compat.date);
+      hint.textContent = l ? `양력 ${compat.date} · ${l}` : `양력 ${compat.date}`;
+      hint.classList.remove("hidden");
+    }
+  }
+
+  function setCompatModeUI(mode) {
+    compatMode = mode === "mbti" ? "mbti" : "saju";
+    $("btn-cmode-saju").setAttribute("aria-pressed", compatMode === "saju" ? "true" : "false");
+    $("btn-cmode-mbti").setAttribute("aria-pressed", compatMode === "mbti" ? "true" : "false");
+    $("cmode-saju").classList.toggle("hidden", compatMode !== "saju");
+    $("cmode-mbti").classList.toggle("hidden", compatMode !== "mbti");
+  }
+
+  function renderMbtiGrid(who, gridEl) {
+    const val = who === "me" ? myMbti : otherMbti;
+    const whoLabel = who === "me" ? "내" : "상대";
+    gridEl.innerHTML = MBTI_AXES.map((pair, idx) => `
+      <div class="seg mbti-pair" role="group" aria-label="${whoLabel} MBTI ${idx + 1}축">
+        ${pair.map(ch => `<button class="seg-btn" type="button" data-axis="${idx}" data-v="${ch}" aria-pressed="${val[idx] === ch ? "true" : "false"}">${ch}</button>`).join("")}
+      </div>
+    `).join("");
+    gridEl.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.axis), ch = btn.dataset.v;
+        if (who === "me") myMbti = myMbti.slice(0, idx) + ch + myMbti.slice(idx + 1);
+        else otherMbti = otherMbti.slice(0, idx) + ch + otherMbti.slice(idx + 1);
+        gridEl.querySelectorAll(`button[data-axis="${idx}"]`).forEach(b => {
+          b.setAttribute("aria-pressed", b.dataset.v === ch ? "true" : "false");
+        });
+        $("mbti-me-out").textContent = myMbti;
+        $("mbti-other-out").textContent = otherMbti;
+        saveCompatInput();
+        if (compat.generated) renderCompat(true);
+      });
+    });
+  }
+
+  function saveCompatInput() {
+    try {
+      localStorage.setItem(KEY_COMPAT, JSON.stringify({
+        name: compat.name, calType: compat.calType, date: compat.date, isLeap: !!compat.isLeap,
+        rel: compat.rel, mode: compatMode, myMbti, otherMbti
+      }));
+    } catch (e) {}
+  }
+
+  function loadCompatInput() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY_COMPAT) || "null");
+      if (!s || typeof s !== "object") return;
+      if (typeof s.name === "string") compat.name = s.name;
+      if (s.calType === "lunar" || s.calType === "solar") compat.calType = s.calType;
+      if (typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date)) compat.date = s.date;
+      compat.isLeap = !!s.isLeap;
+      if (REL_LABEL[s.rel]) compat.rel = s.rel;
+      if (s.mode === "mbti" || s.mode === "saju") compatMode = s.mode;
+      if (MBTI_NICK[s.myMbti]) myMbti = s.myMbti;
+      if (MBTI_NICK[s.otherMbti]) otherMbti = s.otherMbti;
+    } catch (e) {}
+  }
+
+  function paintCompat(res, animate) {
+    $("compat-who").textContent = res.who;
+    $("compat-pillar").textContent = res.pillar;
+    const stamp = $("compat-stamp");
+    stamp.innerHTML = `${res.stampTop}<br>${res.stampBottom}`;
+    if (animate) { stamp.classList.remove("pop"); void stamp.offsetWidth; stamp.classList.add("pop"); }
+    $("compat-tags").innerHTML = res.tags.filter(Boolean).map(t => `<span class="tag">${t}</span>`).join("");
+    const elBadge = $("compat-el-badge"), axisWrap = $("compat-axis");
+    if (res.elBadge) { elBadge.textContent = res.elBadge; elBadge.classList.remove("hidden"); }
+    else { elBadge.classList.add("hidden"); }
+    if (res.axisBadges && res.axisBadges.length) {
+      axisWrap.innerHTML = res.axisBadges.map(a => `<span class="axis-badge${a.plus ? " plus" : ""}">${a.text}</span>`).join("");
+      axisWrap.classList.remove("hidden");
+    } else { axisWrap.innerHTML = ""; axisWrap.classList.add("hidden"); }
+    const scoreEl = $("compat-score");
+    scoreEl.textContent = res.score + "%";
+    $("compat-score-label").textContent = res.label;
+    $("compat-bar").style.width = res.score + "%";
+    if (animate) { scoreEl.classList.remove("pop"); void scoreEl.offsetWidth; scoreEl.classList.add("pop"); }
+    $("compat-lines").innerHTML = res.lines.map((txt, i) => `
+      <li class="roast-item"><span class="roast-k">${res.lineLabels[i]}</span><p class="roast-v">${txt}</p></li>
+    `).join("");
+    $("compat-keys").innerHTML = `
+      <li class="roast-item"><span class="roast-k">좋은 시기</span><p class="roast-v">${res.keys.good}</p></li>
+      <li class="roast-item"><span class="roast-k">조심할 포인트</span><p class="roast-v">${res.keys.watch}</p></li>
+      <li class="roast-item"><span class="roast-k">한 줄 미션</span><p class="roast-v">${res.keys.mission}</p></li>
+    `;
+    $("compat-disclaimer").textContent = res.disclaimer;
+    window.__compatResult = res;
+  }
+
+  function complementLineLabels(tone) {
+    return tone === "roast"
+      ? ["1. 둘의 기본 케미 팩폭", "2. 2027 같이 보내는 법", "3. 당장 할 1줄 처방"]
+      : ["1. 둘의 기본 케미", "2. 2027 함께하는 흐름", "3. 둘을 위한 한 줄 조언"];
+  }
+
+  function renderCompatSaju(animate) {
+    const my = getSolarFrom(state);
+    if (my.error) { showToast(my.error + " · '수정'에서 내 생년월일을 확인해 주세요"); return false; }
+    const other = getSolarFrom(compat);
+    if (other.error) {
+      const errEl = $("cal-err2"); errEl.textContent = other.error; errEl.classList.remove("hidden");
+      return false;
+    }
+    const a = calcPillars(my.solarStr);
+    const b = calcPillars(other.solarStr);
+    const elRel = elRelation(a.element, b.element);
+    const brRel = branchRelation(a.yearBranch, b.yearBranch);
+    const score = sajuCompatScore(a, b, elRel.type, brRel, compat.rel);
+    const label = sajuCompatLabel(elRel.type, brRel);
+    const myName = (state.name || "홍길동").trim() || "홍길동";
+    const otherName = (compat.name || "상대").trim() || "상대";
+    const lines = COMPAT_LINES[elRel.type][compat.rel][state.tone];
+    const kw = COMPAT_KEYS[elRel.type];
+    const badge = `나: ${EL_LABEL[a.element]} × 상대: ${EL_LABEL[b.element]} → ${elRel.type}`;
+    paintCompat({
+      mode: "saju",
+      who: `${myName} × ${otherName}`,
+      pillar: `${myName}: ${a.yearText}(${a.animal}) · ${a.dayText} · ${EL_LABEL[a.element]} / ${otherName}: ${b.yearText}(${b.animal}) · ${b.dayText} · ${EL_LABEL[b.element]}`,
+      cardSub: `나 ${a.yearText}(${a.animal}) ${a.dayText} × 상대 ${b.yearText}(${b.animal}) ${b.dayText}`,
+      stampTop: elRel.type, stampBottom: "궁합",
+      tags: [REL_LABEL[compat.rel], `일간 ${elRel.type}`, `띠 ${brRel}`, state.tone === "roast" ? "매운 팩폭" : "순한 조언"],
+      elBadge: badge,
+      cardBadge: badge,
+      axisBadges: null,
+      score, label, lines,
+      lineLabels: complementLineLabels(state.tone),
+      keys: { good: kw.good, watch: kw.watch, mission: kw.mission[compat.rel] },
+      disclaimer: "재미·참고용 궁합이며 실제 관계는 서로의 마음과 대화가 결정해요.",
+      shareHead: `${myName} × ${otherName} 궁합 ${score}% · ${label}`
+    }, animate);
+    return true;
+  }
+
+  function renderCompatMbti(animate) {
+    const my = myMbti, other = otherMbti;
+    if (!MBTI_NICK[my] || !MBTI_NICK[other]) return false;
+    const r = mbtiCompat(my, other);
+    const rel = compat.rel;
+    const lines = MBTI_LINES[r.level][rel][state.tone];
+    const kw = MBTI_KEYS[r.level];
+    const levelTag = r.level === "high" ? "찰떡 케미" : r.level === "mid" ? "무난 케미" : "티격 케미";
+    paintCompat({
+      mode: "mbti",
+      who: `${my} × ${other}`,
+      pillar: `${my} ${MBTI_NICK[my]} × ${other} ${MBTI_NICK[other]}`,
+      cardSub: `${my} ${MBTI_NICK[my]} × ${other} ${MBTI_NICK[other]}`,
+      stampTop: r.stamp, stampBottom: "궁합",
+      tags: [REL_LABEL[rel], levelTag, r.golden ? "황금 케미" : "", r.sameType ? "같은 유형" : "", state.tone === "roast" ? "매운 팩폭" : "순한 조언"],
+      elBadge: "",
+      cardBadge: r.axes.map(a => a.text).join(" · "),
+      axisBadges: r.axes,
+      score: r.score, label: r.label, lines,
+      lineLabels: complementLineLabels(state.tone),
+      keys: { good: kw.good, watch: kw.watch, mission: kw.mission[rel] },
+      disclaimer: "재미·참고용 MBTI 궁합이며 실제 관계는 서로의 마음과 대화가 결정해요.",
+      shareHead: `${my} × ${other} 궁합 ${r.score}% · ${r.label}`
+    }, animate);
+    return true;
+  }
+
+  function renderCompat(animate) {
+    if (compatMode === "mbti") return renderCompatMbti(animate);
+    return renderCompatSaju(animate);
+  }
+
+  function syncCompatInputsFromDOM() {
+    compat.name = ($("inp-name2").value || "").trim() || "상대";
+    compat.date = $("inp-date2").value || compat.date;
+    compat.isLeap = compat.calType === "lunar" ? $("inp-leap2").checked : false;
+  }
+
+  function setTab(tab) {
+    const isCompat = tab === "compat";
+    $("tab-saju").setAttribute("aria-selected", isCompat ? "false" : "true");
+    $("tab-compat").setAttribute("aria-selected", isCompat ? "true" : "false");
+    $("pane-saju").classList.toggle("hidden", isCompat);
+    $("pane-compat").classList.toggle("hidden", !isCompat);
+    if (isCompat) {
+      syncStateFromForm();
+      refreshMeSummary();
+      if (!compat.generated) {
+        if (renderCompat(true)) compat.generated = true;
+      }
+    }
+  }
+
+  function fitFontSize(ctx, text, maxW, base, weight) {
+    let size = base;
+    ctx.font = `${weight} ${size}px sans-serif`;
+    while (ctx.measureText(text).width > maxW && size > 16) {
+      size -= 2;
+      ctx.font = `${weight} ${size}px sans-serif`;
+    }
+    return size;
+  }
+
+  function drawCompatCard() {
+    const r = window.__compatResult;
+    if (!r) return;
+    const c = document.createElement("canvas");
+    c.width = 1080;
+    c.height = 1350;
+    const ctx = c.getContext("2d");
+
+    // Crimson lacquer ground
+    const g = ctx.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, "#8F1D14");
+    g.addColorStop(1, "#5C0E08");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Gold frame + hanji paper card
+    ctx.strokeStyle = "#E6B85C";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, 984, 1254);
+    ctx.fillStyle = "#FFF8EC";
+    roundRect(ctx, 88, 110, 904, 1120, 36);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(184,41,30,0.22)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, 106, 128, 868, 1084, 28);
+    ctx.stroke();
+    // soft paper grain
+    ctx.fillStyle = "rgba(230,184,92,0.10)";
+    for (let i = 0; i < 9; i++) {
+      ctx.fillRect(140, 170 + i * 118, 820, 2);
+    }
+
+    // Corner seal
+    ctx.fillStyle = "#B8291E";
+    roundRect(ctx, 876, 152, 60, 60, 14);
+    ctx.fill();
+    ctx.fillStyle = "#FFF5E4";
+    ctx.font = "bold 34px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("合", 906, 195);
+    ctx.textAlign = "left";
+
+    // Header
+    ctx.fillStyle = "#B8291E";
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillText(r.mode === "mbti" ? "2027 정미년(붉은 양의 해) · 팩폭 MBTI 궁합" : "2027 정미년(붉은 양의 해) · 팩폭 궁합", 140, 200);
+
+    // Who (names or MBTI types)
+    ctx.fillStyle = "#231513";
+    fitFontSize(ctx, r.who, 720, 62, "bold");
+    ctx.fillText(r.who, 140, 288);
+
+    // Sub line
+    ctx.fillStyle = "#664D47";
+    fitFontSize(ctx, r.cardSub, 820, 26, "normal");
+    ctx.fillText(r.cardSub, 140, 340);
+
+    // Dashed divider
+    ctx.save();
+    ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = "rgba(35,21,19,0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(140, 368);
+    ctx.lineTo(940, 368);
+    ctx.stroke();
+    ctx.restore();
+
+    // Big score
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#B8291E";
+    ctx.font = "bold 172px sans-serif";
+    ctx.fillText(`${r.score}%`, 540, 530);
+
+    // Label
+    ctx.fillStyle = "#231513";
+    fitFontSize(ctx, r.label, 800, 36, "bold");
+    ctx.fillText(r.label, 540, 592);
+
+    // Badge line
+    ctx.fillStyle = "#8C5E10";
+    fitFontSize(ctx, r.cardBadge, 800, 26, "bold");
+    ctx.fillText(r.cardBadge, 540, 640);
+    ctx.textAlign = "left";
+
+    // 3-line summary boxes
+    const keys = ["1. 둘의 기본 케미", "2. 2027 같이 보내기", "3. 한 줄 처방"];
+    let y = 676;
+    r.lines.forEach((line, i) => {
+      ctx.fillStyle = "#F7ECDA";
+      roundRect(ctx, 136, y, 808, 158, 22);
+      ctx.fill();
+      ctx.fillStyle = "#B8291E";
+      roundRect(ctx, 136, y + 26, 8, 106, 4);
+      ctx.fill();
+      ctx.fillStyle = "#B8291E";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(keys[i], 168, y + 42);
+      ctx.fillStyle = "#231513";
+      ctx.font = "25px sans-serif";
+      wrapText(ctx, line, 168, y + 82, 744, 33);
+      y += 170;
+    });
+
+    // Footer
+    ctx.fillStyle = "#FFF5E4";
+    ctx.font = "22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("재미로 보는 2027 정미년 팩폭 궁합  ·  clover4793.github.io/saju-2027", 540, 1284);
+
+    const url = c.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `2027-궁합-${r.who.replace(/\s*×\s*/g, "-").replace(/[\\/:*?"<>|]/g, "")}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("궁합 카드 이미지 만들었어요!");
+  }
+
+  async function shareCompat() {
+    const r = window.__compatResult;
+    const title = r && r.mode === "mbti" ? "2027 정미년 팩폭 MBTI 궁합" : "2027 정미년 팩폭 궁합";
+    const head = r ? r.shareHead : title;
+    const teaser = r ? r.lines.map((l, i) => `${i + 1}. ${shortLine(l, 36)}`).join("\n") : "";
+    const text = `${head}\n${teaser}\n\n👉 나랑 그 사람 2027 궁합도 뽑아보기`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url: SHARE_URL });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+
+    const full = `${text}\n${SHARE_URL}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(full);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = full;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch (e) { copied = false; }
+    }
+    if (copied) showToast("궁합 결과와 링크가 복사됐어요!");
+    else showToast("주소창의 링크를 복사해서 공유해 주세요!");
+  }
+
+  function initCompat() {
+    loadCompatInput();
+    $("inp-name2").value = compat.name;
+    $("inp-date2").value = compat.date;
+    $("inp-leap2").checked = !!compat.isLeap;
+    setRelUI(compat.rel);
+    setCompatModeUI(compatMode);
+    refreshCompatCalUI();
+    renderMbtiGrid("me", $("mbti-me-grid"));
+    renderMbtiGrid("other", $("mbti-other-grid"));
+    $("mbti-me-out").textContent = myMbti;
+    $("mbti-other-out").textContent = otherMbti;
+    refreshMeSummary();
+
+    // Top tabs
+    $("tab-saju").addEventListener("click", () => setTab("saju"));
+    $("tab-compat").addEventListener("click", () => setTab("compat"));
+
+    $("btn-edit-me").addEventListener("click", () => {
+      setTab("saju");
+      const inp = $("inp-name");
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { inp.focus(); inp.select(); }, 350);
+      showToast("내 사주 정보를 여기서 수정해 보세요");
+    });
+
+    // Sub-mode: 생일(사주) / MBTI
+    $("btn-cmode-saju").addEventListener("click", () => {
+      if (compatMode === "saju") return;
+      setCompatModeUI("saju");
+      saveCompatInput();
+      if (compat.generated) renderCompat(true);
+    });
+    $("btn-cmode-mbti").addEventListener("click", () => {
+      if (compatMode === "mbti") return;
+      setCompatModeUI("mbti");
+      saveCompatInput();
+      if (compat.generated) renderCompat(true);
+    });
+
+    // Relationship chips
+    document.querySelectorAll(".chip[data-rel]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setRelUI(btn.dataset.rel);
+        saveCompatInput();
+        if (compat.generated) renderCompat(true);
+      });
+    });
+
+    // Tone toggle (shared with 내 2027 사주)
+    $("btn-tone2-roast").addEventListener("click", () => {
+      if (state.tone === "roast") return;
+      setToneUI("roast");
+      renderResult(true);
+      saveInputAndHistory();
+      if (compat.generated) renderCompat(true);
+    });
+    $("btn-tone2-warm").addEventListener("click", () => {
+      if (state.tone === "warm") return;
+      setToneUI("warm");
+      renderResult(true);
+      saveInputAndHistory();
+      if (compat.generated) renderCompat(true);
+    });
+
+    // Partner name / date / leap
+    $("inp-name2").addEventListener("input", () => {
+      compat.name = $("inp-name2").value.trim() || "상대";
+      saveCompatInput();
+      if (compat.generated) renderCompat(false);
+    });
+    $("inp-date2").addEventListener("change", () => {
+      compat.date = $("inp-date2").value || compat.date;
+      updatePartnerPreview();
+      saveCompatInput();
+      if (compat.generated) renderCompat(false);
+    });
+    $("inp-leap2").addEventListener("change", () => {
+      compat.isLeap = $("inp-leap2").checked;
+      updatePartnerPreview();
+      saveCompatInput();
+      if (compat.generated) renderCompat(false);
+    });
+
+    $("btn-cal2-solar").addEventListener("click", () => {
+      if (compat.calType === "solar") return;
+      const [ly, lm, ld] = ($("inp-date2").value || compat.date).split("-").map(Number);
+      const conv = lunarToSolar(ly, lm, ld, $("inp-leap2").checked);
+      compat.calType = "solar";
+      compat.isLeap = false;
+      $("inp-leap2").checked = false;
+      if (!conv.error && conv.solarStr) {
+        compat.date = conv.solarStr;
+        $("inp-date2").value = conv.solarStr;
+      }
+      refreshCompatCalUI();
+      saveCompatInput();
+      if (compat.generated) renderCompat(true);
+    });
+    $("btn-cal2-lunar").addEventListener("click", () => {
+      if (compat.calType === "lunar") return;
+      const lt = solarToLunarText($("inp-date2").value || compat.date);
+      compat.calType = "lunar";
+      const m = lt.match(/(\d{4}-\d{2}-\d{2})(\(윤\))?/);
+      if (m) {
+        compat.date = m[1];
+        compat.isLeap = !!m[2];
+        $("inp-date2").value = m[1];
+        $("inp-leap2").checked = compat.isLeap;
+      }
+      refreshCompatCalUI();
+      saveCompatInput();
+      if (compat.generated) renderCompat(true);
+    });
+
+    // Primary CTA
+    $("btn-compat-go").addEventListener("click", () => {
+      syncStateFromForm();
+      refreshMeSummary();
+      if (compatMode === "saju") syncCompatInputsFromDOM();
+      saveCompatInput();
+      const ok = renderCompat(true);
+      if (!ok) {
+        if (compatMode === "saju") showToast("날짜를 다시 확인해 주세요");
+        return;
+      }
+      compat.generated = true;
+      showToast(compatMode === "mbti" ? "MBTI 궁합 팩폭 뽑았어요!" : "궁합 팩폭 뽑았어요!");
+    });
+
+    $("btn-compat-share").addEventListener("click", shareCompat);
+    $("btn-compat-save").addEventListener("click", drawCompatCard);
+  }
+
   // Events
   document.querySelectorAll(".chip[data-focus]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1663,8 +2957,9 @@
   });
 
   $("inp-tone").addEventListener("change", () => {
-    state.tone = $("inp-tone").value;
+    setToneUI($("inp-tone").value);
     renderResult(true);
+    if (compat.generated) renderCompat(true);
     saveInputAndHistory();
   });
 
@@ -1745,6 +3040,12 @@
   });
 
   $("btn-pay").addEventListener("click", () => {
+    $("modal-body").innerHTML = MODAL_BODY_SAJU;
+    $("modal").classList.add("open");
+  });
+
+  $("btn-pay-compat").addEventListener("click", () => {
+    $("modal-body").innerHTML = MODAL_BODY_COMPAT;
     $("modal").classList.add("open");
   });
 
@@ -1765,6 +3066,7 @@
 
   loadSaved();
   renderResult(false);
+  initCompat();
 })();
 </script>
 </body>
