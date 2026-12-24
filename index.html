@@ -920,7 +920,7 @@
   }
   .mbti-grid .seg { margin-bottom: 0; }
 
-  /* ===== 모르면? 10초 컷 MBTI 찾기 ===== */
+  /* ===== MBTI가 뭔지 잘 모르는 분들을 위한 4문항 찾기 (안내 배너 + 모달) ===== */
   .mbti-head-left {
     display: flex;
     align-items: center;
@@ -928,25 +928,82 @@
     gap: 6px;
     min-width: 0;
   }
-  .mbti-quick-btn {
-    flex: 0 0 auto;
-    min-height: 34px;
-    padding: 0 10px;
-    border-radius: 999px;
+  .mq-banner {
+    margin: 2px 0 14px;
+    padding: 13px 13px 13px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(143, 29, 20, 0.07), rgba(230, 184, 92, 0.22));
     border: 1px solid var(--brass-line);
-    background: rgba(230, 184, 92, 0.16);
-    color: var(--gold-ink);
-    font: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform 0.08s ease, background 0.15s ease;
+    border-left: 4px solid var(--gold);
   }
-  .mbti-quick-btn:active { transform: scale(0.95); background: rgba(230, 184, 92, 0.28); }
+  .mq-banner-head { display: flex; align-items: flex-start; gap: 9px; }
+  .mq-banner-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--brass-line);
+    font-size: 14px;
+    line-height: 1;
+  }
+  .mq-banner-title {
+    margin: 1px 0 0;
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .mq-banner-sub {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .mq-banner-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 11px;
+  }
+  .mq-banner-btn {
+    min-height: 46px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border: 1.5px solid var(--vermilion);
+    background: var(--paper);
+    color: var(--vermilion);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  .mq-banner-btn-main { background: var(--vermilion); color: #FFF8EC; }
+  .mq-banner-btn:active { transform: scale(0.97); opacity: 0.92; }
+  .mq-banner-foot {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-align: center;
+    line-height: 1.4;
+  }
 
-  .mq-card { max-width: 430px; }
+  .mq-card {
+    max-width: 430px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .mq-card h3 { margin-bottom: 4px; }
   .mq-top {
     display: flex;
@@ -1003,23 +1060,37 @@
     background: linear-gradient(90deg, var(--vermilion), var(--gold));
     transition: width 0.2s ease;
   }
+  .mq-q-tag {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--vermilion-soft);
+    border: 1px solid rgba(184, 41, 30, 0.22);
+    color: var(--vermilion);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
   .mq-q {
     margin: 0 0 12px;
     font-family: "Hahmlet", serif;
-    font-size: 19px;
+    font-size: clamp(17px, 4.8vw, 19px);
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.38;
     color: var(--ink);
     word-break: keep-all;
   }
   .mq-choices { display: grid; gap: 10px; }
   .mq-choice {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     width: 100%;
     min-height: 62px;
-    padding: 12px 14px;
+    padding: 13px 14px;
     border-radius: 14px;
     border: 1.5px solid var(--border);
     background: var(--paper-soft);
@@ -1028,7 +1099,7 @@
     font-size: 15px;
     font-weight: 700;
     text-align: left;
-    line-height: 1.4;
+    line-height: 1.42;
     cursor: pointer;
     transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
   }
@@ -1042,6 +1113,7 @@
     flex: 0 0 30px;
     width: 30px;
     height: 30px;
+    margin-top: 1px;
     display: grid;
     place-items: center;
     border-radius: 999px;
@@ -1057,8 +1129,76 @@
     border-color: var(--vermilion);
     color: #FFF8EC;
   }
-  .mq-choice-text { flex: 1 1 auto; min-width: 0; }
+  .mq-choice-body { flex: 1 1 auto; min-width: 0; display: block; }
+  .mq-choice-text { display: block; font-size: 15px; font-weight: 700; line-height: 1.42; }
+  .mq-choice-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .mq-choice[aria-pressed="true"] .mq-choice-sub { color: var(--vermilion); opacity: 0.86; }
   .mq-result { text-align: center; padding: 2px 0 0; }
+  .mq-card .mq-result-intro {
+    margin: 0 0 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+  .mq-card .mq-alias {
+    margin: 8px 0 0;
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--gold-ink);
+    word-break: keep-all;
+  }
+  .mq-card .mq-reasons-title {
+    margin: 16px 0 7px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+  .mq-reasons { display: grid; gap: 6px; text-align: left; }
+  .mq-reason {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+  }
+  .mq-reason-code {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(230, 184, 92, 0.24);
+    border: 1px solid var(--brass-line);
+    color: var(--gold-ink);
+    font-family: "Hahmlet", serif;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .mq-reason-text {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .mq-result .btn-main { margin-top: 14px; }
   .mq-type {
     font-family: "Hahmlet", serif;
     font-size: 46px;
@@ -1067,28 +1207,13 @@
     line-height: 1.1;
     color: var(--vermilion);
   }
-  .mq-badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .mq-nick {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(230, 184, 92, 0.2);
-    border: 1px solid var(--brass-line);
-    color: var(--gold-ink);
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.35;
-  }
   .mq-summary {
-    margin: 12px 0 16px;
-    font-size: 14px;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
     font-weight: 600;
     line-height: 1.5;
     color: var(--ink);
@@ -1098,7 +1223,7 @@
   .mq-nav .btn-sub { min-height: 42px; }
   .mq-note {
     margin: 10px 0 0;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-muted);
     text-align: center;
     line-height: 1.45;
@@ -1435,7 +1560,6 @@
           <div class="mbti-head">
             <div class="mbti-head-left">
               <span class="mbti-title">내 MBTI</span>
-              <button id="btn-mbti-quick-me" class="mbti-quick-btn" type="button" data-who="me" aria-haspopup="dialog" aria-controls="mbti-quick-modal">모르면? 10초 컷</button>
             </div>
             <span id="mbti-me-out" class="mbti-out">ENFP</span>
           </div>
@@ -1445,11 +1569,26 @@
           <div class="mbti-head">
             <div class="mbti-head-left">
               <span class="mbti-title">상대 MBTI</span>
-              <button id="btn-mbti-quick-other" class="mbti-quick-btn" type="button" data-who="other" aria-haspopup="dialog" aria-controls="mbti-quick-modal">모르면? 10초 컷</button>
             </div>
             <span id="mbti-other-out" class="mbti-out">INTJ</span>
           </div>
           <div class="mbti-grid" id="mbti-other-grid"></div>
+        </div>
+
+        <!-- MBTI가 뭔지 잘 모르거나 안 해 보신 분들을 위한 안내 배너 (선택 박스 바로 아래) -->
+        <div id="mbti-quick-banner" class="mq-banner" role="region" aria-label="MBTI를 잘 모르겠다면">
+          <div class="mq-banner-head">
+            <span class="mq-banner-icon" aria-hidden="true">❓</span>
+            <div>
+              <p class="mq-banner-title">MBTI가 뭔지 잘 모르거나 안 해 보셨나요?</p>
+              <p class="mq-banner-sub">어려운 용어 없이, 평소 내 모습을 떠올리며 쉬운 질문 4개만 고르면 돼요. 내 성향·상대 성향을 10초 만에 착착 추려 드릴게요.</p>
+            </div>
+          </div>
+          <div class="mq-banner-btns">
+            <button id="btn-mbti-find-me" class="mq-banner-btn mq-banner-btn-main" type="button" data-mbti-quick data-who="me" aria-haspopup="dialog" aria-controls="mbti-quick-modal">내 MBTI 찾기</button>
+            <button id="btn-mbti-find-other" class="mq-banner-btn" type="button" data-mbti-quick data-who="other" aria-haspopup="dialog" aria-controls="mbti-quick-modal">상대 MBTI 찾기</button>
+          </div>
+          <p class="mq-banner-foot">질문 4개 · 어려운 용어 없이 · 가입 없이 무료</p>
         </div>
       </div>
 
@@ -1526,35 +1665,49 @@
 <div id="mbti-quick-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="mbti-quick-title">
   <div class="modal-card mq-card">
     <div class="mq-top">
-      <span id="mbti-quick-progress" class="mq-progress">1/4</span>
+      <span id="mbti-quick-progress" class="mq-progress">1 / 4</span>
       <button id="btn-mq-close" class="mq-close" type="button" aria-label="닫기">✕</button>
     </div>
-    <h3 id="mbti-quick-title">모르면? 10초 컷 MBTI 찾기</h3>
-    <div id="mbti-quick-who" class="mq-sub">내 MBTI 칸에 넣을 유형을 4문항으로 찾아볼게요.</div>
+    <h3 id="mbti-quick-title">10초 컷 MBTI 찾기</h3>
+    <div id="mbti-quick-who" class="mq-sub">내 MBTI 칸에 넣을 유형을 쉬운 질문 4개로 같이 찾아볼게요.</div>
     <div class="mq-bar"><span id="mbti-quick-bar"></span></div>
 
     <div id="mbti-quick-step">
-      <div id="mbti-quick-q" class="mq-q">에너지 충전은?</div>
+      <span id="mbti-quick-tag" class="mq-q-tag">Q1 · 에너지 충전 (E / I)</span>
+      <div id="mbti-quick-q" class="mq-q">주말에 푹 쉬고 싶을 때, 나는 어느 쪽에 더 가까워요?</div>
       <div class="mq-choices">
-        <button id="btn-mq-a" class="mq-choice" type="button" data-v="A"><span class="mq-key">A</span><span id="mbti-quick-a" class="mq-choice-text"></span></button>
-        <button id="btn-mq-b" class="mq-choice" type="button" data-v="B"><span class="mq-key">B</span><span id="mbti-quick-b" class="mq-choice-text"></span></button>
+        <button id="btn-mq-a" class="mq-choice" type="button" data-v="A">
+          <span class="mq-key">A</span>
+          <span class="mq-choice-body">
+            <span id="mbti-quick-a" class="mq-choice-text"></span>
+            <span id="mbti-quick-a-sub" class="mq-choice-sub"></span>
+          </span>
+        </button>
+        <button id="btn-mq-b" class="mq-choice" type="button" data-v="B">
+          <span class="mq-key">B</span>
+          <span class="mq-choice-body">
+            <span id="mbti-quick-b" class="mq-choice-text"></span>
+            <span id="mbti-quick-b-sub" class="mq-choice-sub"></span>
+          </span>
+        </button>
       </div>
     </div>
 
     <div id="mbti-quick-result" class="mq-result hidden">
+      <p class="mq-result-intro">질문 4개를 다 골랐어요! 눈으로 한 번 확인해 보세요.</p>
       <div id="mbti-quick-type" class="mq-type">ENFP</div>
-      <div class="mq-badges">
-        <span id="mbti-quick-nick" class="mq-nick">불꽃 아이디어뱅크</span>
-      </div>
+      <p id="mbti-quick-alias" class="mq-alias">사람 만나면 충전되는 · 아이디어 뱅크</p>
       <div id="mbti-quick-summary" class="mq-summary"></div>
+      <p class="mq-reasons-title">내가 고른 4가지 이유</p>
+      <div id="mbti-quick-reasons" class="mq-reasons"></div>
       <button id="btn-mq-apply" class="btn-main" type="button">이 MBTI로 바로 넣기</button>
-      <button id="btn-mq-retry" class="btn-sub" type="button">다시 해보기</button>
+      <button id="btn-mq-retry" class="btn-sub" type="button">다시 고르기</button>
     </div>
 
     <div id="mbti-quick-nav" class="mq-nav hidden">
-      <button id="btn-mq-prev" class="btn-sub" type="button">← 이전 문항</button>
+      <button id="btn-mq-prev" class="btn-sub" type="button">← 이전 질문으로</button>
     </div>
-    <div class="mq-note">※ 10초 간이 진단(재미용)이에요.</div>
+    <div class="mq-note">재미로 보는 4문항 간이 추정이에요 (정식 MBTI 검사와 다를 수 있어요)</div>
   </div>
 </div>
 
@@ -2627,31 +2780,76 @@
     ESTJ: "현실파 총괄 매니저", ESFJ: "살뜰한 분위기 메이커", ENFJ: "따뜻한 리더", ENTJ: "밀어붙이는 지휘관"
   };
 
-  // ---- 모르면? 10초 컷 MBTI 찾기 (4문항 간이 진단) ----
+  // ---- MBTI가 뭔지 잘 모르거나 안 해 보신 분들을 위한 4문항 찾기 ----
   // 문항 순서 = MBTI 4글자 순서 (E/I → S/N → T/F → J/P)
+  // 어려운 심리학 용어 없이, 누구나 바로 떠오르는 일상 상황 + 쉬운 보충 설명으로 구성
+  // a/b: text=선택지 본문, sub=보충 설명, short=결과 화면 '내가 고른 이유' 한 줄
   const MBTI_QUICK_QUESTIONS = [
-    { q: "에너지 충전은?", a: "사람 만나고 수다 떨기 (E)", b: "집에서 혼자 쉬기 (I)", ax: ["E", "I"] },
-    { q: "이야기 들을 때 나는?", a: "현실·사실·경험부터 본다 (S)", b: "상상·가능성·큰 그림을 본다 (N)", ax: ["S", "N"] },
-    { q: "친구가 고민 말할 때?", a: "원인·해결책부터 정리 (T)", b: "일단 공감·위로부터 (F)", ax: ["T", "F"] },
-    { q: "여행이나 약속 잡을 때?", a: "계획·시간표 딱 짜야 편함 (J)", b: "그날 기분 따라 즉흥 OK (P)", ax: ["J", "P"] }
+    {
+      tag: "Q1 · 에너지 충전 (E / I)",
+      q: "주말에 푹 쉬고 싶을 때, 나는 어느 쪽에 더 가까워요?",
+      a: { text: "사람들을 만나 수다 떨거나 밖에 나가야 기운이 살아난다", sub: "혼자 오래 있으면 심심하고 답답해요", short: "만나야 충전되는 편" },
+      b: { text: "집에서 혼자 쉬거나 편한 소수만 만나야 에너지가 찬다", sub: "모임이 끝나면 혼자만의 회복 시간이 꼭 필요해요", short: "혼자 쉬어야 충전되는 편" },
+      ax: ["E", "I"]
+    },
+    {
+      tag: "Q2 · 생각하는 방식 (S / N)",
+      q: "친구가 '여기 진짜 좋아'라며 새 카페를 추천했어요. 나는?",
+      a: { text: "어디인지, 뭐가 맛있는지, 가격은 얼마인지부터 궁금하다", sub: "직접 가 봐야 믿고, 눈에 보이는 사실과 경험을 믿는 편이에요", short: "눈앞의 사실·경험부터" },
+      b: { text: "분위기가 어떨지, 누구랑 가면 재밌을지 상상이 먼저 퍼진다", sub: "보이는 것보다 '느낌'과 '이럴 수도 있겠다'는 가능성에 끌려요", short: "상상·큰 그림부터" },
+      ax: ["S", "N"]
+    },
+    {
+      tag: "Q3 · 공감·판단 방식 (T / F)",
+      q: "친구가 '회사 상사한테 속상한 일이 있었어'라고 털어놓을 때, 나는?",
+      a: { text: "누가 어떻게 잘못했는지 짚고, 어떻게 풀지 해결책부터 같이 고민한다", sub: "속상한 건 알지만, 원인부터 정리하는 게 먼저예요", short: "논리·해결 먼저" },
+      b: { text: "일단 '어떻게 그런 말을…' 하며 친구 마음부터 다독여 준다", sub: "해결은 나중에도 되니까, 공감하고 편들어 주는 게 먼저예요", short: "마음·공감 먼저" },
+      ax: ["T", "F"]
+    },
+    {
+      tag: "Q4 · 계획·실행 방식 (J / P)",
+      q: "여행이나 주말 약속을 잡을 때, 나는?",
+      a: { text: "날짜·시간·갈 곳을 미리 정해 둬야 마음이 놓인다", sub: "갑자기 바뀌면 어수선하고, 계획대로 되면 뿌듯해요", short: "미리 계획해야 편함" },
+      b: { text: "그날 기분에 따라 정하면 돼! 큰 틀만 잡고 유연하게", sub: "즉흥적으로 바꾸는 게 오히려 더 신나고 재밌어요", short: "그때그때 유연하게" },
+      ax: ["J", "P"]
+    }
   ];
+  // 16유형 한 줄 별명 (40·50대도 읽으면 바로 고개 끄덕이는 쉬운 말로)
+  const MBTI_QUICK_ALIAS = {
+    ISTJ: "약속은 꼭 지키는 · 듬직한 관리자",
+    ISFJ: "조용히 다 챙겨 주는 · 다정한 수호자",
+    INFJ: "겉은 조용, 속은 깊은 · 마음 읽는 조언가",
+    INTJ: "머릿속에 설계도 그려 두는 · 냉철한 전략가",
+    ISTP: "말보다 손이 먼저 나가는 · 실전 장인",
+    ISFP: "감각이 예쁜 · 조용한 예술가",
+    INFP: "상상력 넘치는 · 진심에 약한 몽상가",
+    INTP: "'왜?'가 입버릇 · 밤새 파고드는 분석가",
+    ESTP: "일단 뛰어 보는 · 현장 승부사",
+    ESFP: "어디 가서든 · 분위기 메이커",
+    ENFP: "사람 만나면 충전되는 · 아이디어 뱅크",
+    ENTP: "토론 걸리면 신나는 · 재치있는 말재주꾼",
+    ESTJ: "마감은 꼭 지키는 · 현실파 팀장",
+    ESFJ: "모임에 하나 있으면 따뜻해지는 · 챙김왕",
+    ENFJ: "사람 키우는 데 진심인 · 따뜻한 리더",
+    ENTJ: "결론부터 말하고 밀어붙이는 · 지휘관"
+  };
   const MBTI_QUICK_SUMMARY = {
-    ISTJ: "약속은 목숨, 체크리스트대로 굴러가야 편한 신뢰 제일주의.",
-    ISFJ: "챙겨주는 게 취미, 조용히 주변을 살뜰히 기억하는 사람.",
-    INFJ: "겉은 조용, 속은 사람 마음과 큰 그림을 꿰뚫는 통찰형.",
-    INTJ: "머릿속 설계도 완성, 효율 아니면 안 굴러가는 냉철 전략가.",
-    ISTP: "말보다 손이 먼저, 필요할 때 공구 꺼내는 실전 장인.",
-    ISFP: "감각이 예쁜, 자기만의 무드로 사는 조용한 예술가.",
-    INFP: "상상력 부자, 진심과 가치에 약한 이상주의 몽상가.",
-    INTP: "'왜?'가 입버릇, 관심 가면 밤새 파헤치는 분석러.",
-    ESTP: "일단 뛰어, 임기응수 최고인 현장 승부사.",
-    ESFP: "어디 가서든 분위기 메이커, 지금 이 순간이 제일 재밌는 사람.",
-    ENFP: "아이디어 폭주, 사람 만나면 에너지 충전되는 자유영혼.",
-    ENTP: "토론 걸면 신남, 꼬리 질문으로 판을 흔드는 재치러.",
-    ESTJ: "계획대로 안 되면 불편, 마감은 반드시 지키는 관리자.",
-    ESFJ: "모임에 이 사람 하나면 분위기가 따뜻해지는 챙김왕.",
-    ENFJ: "사람 키우는 데 진심, 따뜻하게 판을 이끄는 리더.",
-    ENTJ: "결론부터 말하는 추진력, 목표 잡으면 밀고 나가는 지휘관."
+    ISTJ: "한번 한 약속은 꼭 지키고, 순서대로 차근차근 해야 마음이 놓여요.",
+    ISFJ: "챙겨 주는 게 습관이라, 주변 사람 챙길 것들을 조용히 다 기억해요.",
+    INFJ: "겉은 조용한데 속으로는 사람 마음과 앞일을 깊이 읽는 편이에요.",
+    INTJ: "머릿속에 이미 설계도가 그려져 있고, 쓸데없는 건 참기 힘들어요.",
+    ISTP: "말보다 손이 먼저 나가고, 필요할 때 딱 맞는 도구를 꺼내 쓰는 편이에요.",
+    ISFP: "감각이 예쁘고, 자기만의 스타일로 조용히 사는 걸 좋아해요.",
+    INFP: "상상력이 풍부하고, 진심과 '옳은 일'에 약한 편이에요.",
+    INTP: "'왜?'가 입버릇이라, 관심 가는 건 밤새서라도 파고들어요.",
+    ESTP: "일단 해 보고, 그 자리에서 어떻게든 해내는 현장 강자예요.",
+    ESFP: "어디 가서든 분위기를 띄우고, 지금 이 순간을 제일 즐겨요.",
+    ENFP: "아이디어가 폭주하고, 사람 만나면 기운이 살아나는 자유로운 영혼이에요.",
+    ENTP: "토론이 걸리면 신이 나고, 꼬리 질문으로 판을 흔드는 재치 있는 사람이에요.",
+    ESTJ: "계획대로 안 되면 답답해하고, 마감은 반드시 지키는 팀장형이에요.",
+    ESFJ: "모임에 이 사람 하나만 있어도 분위기가 따뜻해지는 챙김왕이에요.",
+    ENFJ: "사람을 키워 주는 데 진심이고, 따뜻하게 앞장서 이끄는 리더형이에요.",
+    ENTJ: "결론부터 말하고, 목표를 잡으면 끝까지 밀고 나가는 지휘관형이에요."
   };
   function pairKey(a, b) { return [a, b].sort().join("|"); }
   const MBTI_GOLDEN = new Set([
@@ -2962,23 +3160,33 @@
   function mbtiQuickRender() {
     const total = MBTI_QUICK_QUESTIONS.length;
     const done = mqIdx >= total;
-    $("mbti-quick-progress").textContent = `${done ? total : mqIdx + 1}/${total}`;
+    $("mbti-quick-progress").textContent = `${done ? total : mqIdx + 1} / ${total}`;
     $("mbti-quick-bar").style.width = `${done ? 100 : Math.round(((mqIdx + 1) / total) * 100)}%`;
     $("mbti-quick-step").classList.toggle("hidden", done);
     $("mbti-quick-result").classList.toggle("hidden", !done);
     $("mbti-quick-nav").classList.toggle("hidden", done || mqIdx === 0);
+    const card = document.querySelector("#mbti-quick-modal .mq-card");
+    if (card) card.scrollTop = 0;
     if (done) {
-      const type = MBTI_QUICK_QUESTIONS.map((qu, i) => mqAns[i] === "A" ? qu.ax[0] : qu.ax[1]).join("");
+      const picks = MBTI_QUICK_QUESTIONS.map((qu, i) => mqAns[i] === "B" ? 1 : 0);
+      const type = MBTI_QUICK_QUESTIONS.map((qu, i) => qu.ax[picks[i]]).join("");
       mqResultType = type;
       $("mbti-quick-type").textContent = type;
-      $("mbti-quick-nick").textContent = MBTI_NICK[type] || "";
+      $("mbti-quick-alias").textContent = MBTI_QUICK_ALIAS[type] || MBTI_NICK[type] || "";
       $("mbti-quick-summary").textContent = MBTI_QUICK_SUMMARY[type] || "";
+      $("mbti-quick-reasons").innerHTML = MBTI_QUICK_QUESTIONS.map((qu, i) => {
+        const opt = picks[i] === 0 ? qu.a : qu.b;
+        return `<div class="mq-reason"><span class="mq-reason-code">${qu.ax[picks[i]]}</span><span class="mq-reason-text">${opt.short}</span></div>`;
+      }).join("");
       return;
     }
     const qu = MBTI_QUICK_QUESTIONS[mqIdx];
+    $("mbti-quick-tag").textContent = qu.tag;
     $("mbti-quick-q").textContent = qu.q;
-    $("mbti-quick-a").textContent = qu.a;
-    $("mbti-quick-b").textContent = qu.b;
+    $("mbti-quick-a").textContent = qu.a.text;
+    $("mbti-quick-a-sub").textContent = qu.a.sub;
+    $("mbti-quick-b").textContent = qu.b.text;
+    $("mbti-quick-b-sub").textContent = qu.b.sub;
     $("btn-mq-a").setAttribute("aria-pressed", mqAns[mqIdx] === "A" ? "true" : "false");
     $("btn-mq-b").setAttribute("aria-pressed", mqAns[mqIdx] === "B" ? "true" : "false");
   }
@@ -2989,8 +3197,8 @@
     mqAns = [null, null, null, null];
     mqResultType = "";
     $("mbti-quick-who").textContent = mqWho === "me"
-      ? "내 MBTI 칸에 넣을 유형을 4문항으로 찾아볼게요."
-      : "상대 MBTI 칸에 넣을 유형을 4문항으로 찾아볼게요.";
+      ? "평소 내 모습을 떠올리며, 4개 중 더 가까운 쪽을 하나씩 골라 주세요. 내 MBTI 칸에 바로 넣어 드릴게요."
+      : "떠올리는 그 사람을 생각하며, 4개 중 더 가까운 쪽을 하나씩 골라 주세요. 상대 MBTI 칸에 바로 넣어 드릴게요.";
     mbtiQuickRender();
     $("mbti-quick-modal").classList.add("open");
     gcEvent("click/mbti-quick-open", mqWho === "me" ? "10초 컷 MBTI 찾기 (내 MBTI)" : "10초 컷 MBTI 찾기 (상대 MBTI)");
@@ -3440,8 +3648,8 @@
     $("mbti-other-out").textContent = otherMbti;
     refreshMeSummary();
 
-    // 모르면? 10초 컷 MBTI 찾기
-    document.querySelectorAll(".mbti-quick-btn").forEach(btn => {
+    // MBTI 잘 모르는 분들을 위한 4문항 찾기 (안내 배너 버튼)
+    document.querySelectorAll("[data-mbti-quick]").forEach(btn => {
       btn.addEventListener("click", () => openMbtiQuick(btn.dataset.who));
     });
     $("btn-mq-a").addEventListener("click", () => mbtiQuickAnswer("A"));
