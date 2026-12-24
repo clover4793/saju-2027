@@ -733,6 +733,74 @@
     line-height: 1.4;
   }
 
+  /* ===== 오늘의 1줄 팩폭 운세 (매일 바뀌는 재방문 카드) ===== */
+  .daily-card {
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(143, 29, 20, 0.07), rgba(230, 184, 92, 0.18));
+    border: 1px solid var(--brass-line);
+  }
+  .daily-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .daily-title {
+    margin: 0;
+    font-family: "Hahmlet", serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .daily-date {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    border: 1px solid rgba(184, 41, 30, 0.22);
+    white-space: nowrap;
+  }
+  .daily-line {
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .daily-line::before { content: "“"; color: var(--vermilion); }
+  .daily-line::after { content: "”"; color: var(--vermilion); }
+  .daily-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .daily-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .daily-k {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-ink);
+    margin-bottom: 2px;
+  }
+  .daily-v {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .daily-btn { margin-top: 10px; }
+
   /* ===== Top 2-tab switcher (내 2027 사주 / 팩폭 궁합) ===== */
   .tabs {
     grid-column: 1 / -1;
@@ -1225,6 +1293,26 @@
         <p id="res-pillar" class="pillar-meta">을해년(돼지띠) · 병신일주 · 불(火) 기운</p>
       </div>
       <div id="res-stamp" class="stamp" aria-hidden="true">병신<br>일주</div>
+    </div>
+
+    <!-- 오늘의 1줄 팩폭 운세 (날짜 + 이름·생일 해시로 매일 바뀜) -->
+    <div id="daily-card" class="daily-card" aria-label="오늘의 1줄 팩폭 운세">
+      <div class="daily-head">
+        <h3 class="daily-title">📜 오늘의 1줄 팩폭 운세</h3>
+        <span id="daily-date" class="daily-date">오늘</span>
+      </div>
+      <p id="daily-line" class="daily-line">오늘의 한 줄이 여기에 나와요.</p>
+      <div class="daily-grid">
+        <div class="daily-box">
+          <span class="daily-k">🍀 오늘의 행운 행동</span>
+          <span id="daily-do" class="daily-v"></span>
+        </div>
+        <div class="daily-box">
+          <span class="daily-k">🚫 오늘의 피할 것</span>
+          <span id="daily-avoid" class="daily-v"></span>
+        </div>
+      </div>
+      <button id="btn-daily-luck" class="btn-sub daily-btn" type="button">오늘 운세 복사</button>
     </div>
 
     <div id="res-tags" class="tag-row"></div>
@@ -1724,6 +1812,160 @@
   const KEY_HIST = "saju_history";
   const KEY_REMIND = "saju2027_remind";
   const SHARE_URL = "https://clover4793.github.io/saju-2027/";
+  const SHARE_CTA = "나도 해보기 👉 " + SHARE_URL;
+
+  /* ===== 오늘의 1줄 팩폭 운세 (Asia/Seoul 날짜 + 이름·생일 해시) ===== */
+  const DAILY_LINES = [
+    "오늘 지갑 열기 전에 3초만 멈춰. 그 3초가 이번 달 커피값을 지킨다.",
+    "아이디어는 많은데 시작 버튼 누르는 데만 반나절 쓰는 날. 제일 작은 것 하나만 끝내.",
+    "남 잘되는 소식에 축하 메시지 보내고 혼자 비교하며 속 끓이는 날. 남의 속도는 네 것과 무관해.",
+    "오늘은 '나중에'가 입버릇처럼 나올 날. 나중에 = 안 한다는 뜻인 거 알잖아.",
+    "기분 따라 지르고 싶은 충동이 올라오는 날. 장바구니에 담고 하루만 재워 둬.",
+    "누가 도와준다고 하면 괜히 어깨 힘주지 말고 그냥 고마워. 혼자 다 하려다 지친다.",
+    "오늘은 말이 앞서 나갈 수 있으니 보내기 전에 한 번 더 읽어. 카톡에도 '전송'은 없다.",
+    "잠 부족이 그대로 얼굴에 쓰이는 날. 밤샘 계획은 오늘만 접어 둬.",
+    "칭찬 한 마디에 하루가 풀리는 날. 정작 본인은 칭찬을 못 받고 산다. 셀프 칭찬 한 번 해.",
+    "오늘은 유난히 남들 눈치를 보게 되는 날. 아무도 너만큼 너를 신경 쓰지 않는다.",
+    "해야 할 일은 많은데 자꾸 딴짓으로 도망가는 날. 폰부터 뒤집어 놓고 10분만 집중해.",
+    "돈 얘기가 나오면 흥분하기 쉬운 날. 숫자는 감정 빼고 다시 계산해.",
+    "고민을 혼자 끌어안고 밤을 새우는 날. 말 한번 꺼내는 게 해답의 절반이야.",
+    "오늘은 왠지 다들 나를 싫어하는 것 같지만 기분 탓이 99%. 커피 한 잔 마시고 다시 봐.",
+    "과거의 나를 부르며 후회하는 날. 지나간 일에 이자 붙이지 마.",
+    "운동 계획만 거창하게 세우고 소파에 눌러앉는 날. 스쿼트 10개면 성공이야.",
+    "웃는 얼굴로 거절 못 해서 일을 떠안는 날. '안 돼요'도 예의다.",
+    "오늘은 유난히 말을 고르게 해야 돈도 사람도 붙는 날. 고운 말 한 번 써 봐.",
+    "집중력이 5분마다 리셋되는 날. 할 일 하나만 골라서 끝내.",
+    "어제의 잘난 나와 오늘의 귀찮은 나 사이에서 줄타기하는 날. 일단 이불에서 나오면 반은 이겼다.",
+    "오늘은 지름신이 특히 강하게 부르는 날. 쿠폰도 함정일 수 있으니 결제창은 닫아 둬.",
+    "어제 봤던 것 같은 꿈 얘기는 넘어가고, 할 일 목록부터 확인해.",
+    "잘난 척 한 번 하려다가 말려 버리는 날. 결과로 보여주면 충분해.",
+    "오늘은 커피 대신 물 한 잔. 카페인에 속아 넘어가지 마.",
+    "친구 연락이 뜸해진 게 느껴지면 먼저 톡 하나 던져 봐. 생각보다 다들 반가워한다.",
+    "오늘은 남의 일에 참견하고 싶어지는 날. 입 다물면 평화가 온다.",
+    "한 번에 완벽하게 하려다 아무것도 못 끝내는 날. 70점짜리라도 내놓아.",
+    "오늘은 유난히 부정적인 생각이 꼬리에 꼬리를 무는 날. 걱정을 종이에 적어 내려놓아.",
+    "기분이 오르락내리락하는 날. 중요한 결정은 저녁 이후로 미뤄.",
+    "오늘은 네가 생각보다 잘하고 있다는 증거를 하나 찾아보는 날. 그거 캡처해 둬.",
+    "사람 많은 자리에서 에너지가 뺏기는 날. 혼자 조용히 있는 시간 10분만 확보해.",
+    "오늘은 '나만 바보인가' 싶겠지만 다들 비슷하게 살고 있다. 어깨 펴.",
+    "해야 할 일을 핑계 삼아 미루는 그 미루기가 오늘의 적. 타이머 5분만 켜 봐.",
+    "오늘은 먹는 것으로 스트레스를 달래기 쉬운 날. 야식은 내일의 나에게 부채다.",
+    "잘 풀리지 않아도 화내지 마. 타이밍이 조금 어긋난 것뿐이야.",
+    "오늘은 평소보다 운이 좋다. 단, 가만히 있으면 남의 몫이 된다."
+  ];
+  const DAILY_DO = [
+    "오늘 궁금했던 것 하나 검색해서 메모해 두기",
+    "미뤄 둔 카톡 답장 한 개만 보내기",
+    "물 한 잔 마시고 창문 5분 열어 놓기",
+    "책상 위 안 쓰는 물건 3개 치우기",
+    "오늘 지출 내역 한 줄 적어 보기",
+    "평소 안 하던 길로 5분만 걸어 보기",
+    "감사한 일 3개를 메모장에 적어 두기",
+    "오래 연락 안 한 사람에게 짧게 안부 톡 보내기",
+    "내일 할 일 3개만 종이에 적기",
+    "커피 대신 따뜻한 물 한 잔 먼저 마시기",
+    "집에서 스쿼트·스트레칭 5분만 해보기",
+    "기분 좋아지는 노래 한 곡 크게 틀어 놓기",
+    "지갑이나 가방 안 정리 3분만 하기",
+    "핸드폰 충전기를 미리 연결해 두기",
+    "오늘 한 일 중 잘한 것 하나 스스로 칭찬하기",
+    "좋아하는 간식 하나만 사서 천천히 먹기",
+    "오늘의 목표를 한 문장으로 적어 놓기",
+    "책상 위에 물컵을 두고 한 모금씩 자주 마시기",
+    "낮에 햇볕 5분이라도 쬐기",
+    "사진 한 장 찍어 오늘을 남겨 두기",
+    "내일 입을 옷 미리 골라 두기",
+    "가계부 앱이나 통장 잔고 한 번 확인하기",
+    "쓰던 필기구 버리고 새 펜 하나 꺼내쓰기",
+    "마음에 걸렸던 일 하나를 메모로 꺼내 놓기",
+    "누군가에게 진심으로 고맙다고 말해 보기",
+    "10분만 일찍 알람 맞춰 두기",
+    "손 씻고 주변을 한 번 정리하기",
+    "오늘 만난 사람 한 명에게 좋은 말 한마디 건네기",
+    "모르는 단어 하나 외워서 써먹기",
+    "청소기나 걸레로 눈에 보이는 곳만 닦기",
+    "지하철이나 버스에서 창밖을 3분만 바라보기",
+    "오늘의 지출 예산을 머릿속으로 먼저 정하기",
+    "좋아하는 사진 한 장을 배경화면으로 바꾸기",
+    "따뜻한 물로 손을 씻고 3번 심호흡하기",
+    "미완성 프로젝트 파일 한 번 열어 보기",
+    "오늘은 시간 정해 놓고 SNS 10분만 보기"
+  ];
+  const DAILY_AVOID = [
+    "충동 결제·장바구니 지르기",
+    "밤늦게 보는 폰 스크롤",
+    "배부른 상태에서 야식 주문",
+    "기분 탓인데 남 탓하기",
+    "잠들기 전 무거운 고민",
+    "읽지도 않은 긴 기사 열기",
+    "괜히 건드리는 사람의 말 받아 치기",
+    "오늘 일을 내일로 미루기",
+    "커피 세 잔째 마시기",
+    "카톡으로 급하게 감정 표현하기",
+    "쇼핑몰 추천 아이템 따라 열기",
+    "밤 12시 넘어 결정 내리기",
+    "다른 사람과 끝없는 비교",
+    "배고픈 상태에서 장 보기",
+    "해결책 없는 걱정 내리기",
+    "과한 음주 약속",
+    "지난 일 붙들고 후회하기",
+    "SNS 남의 소식 오래 보기",
+    "무리한 계획에 혹하기",
+    "잘 모르는 것에 바로 대답하기",
+    "가득 찬 냉장고에 음식 더 사기",
+    "늦은 밤 단 음식 당기기",
+    "귀찮다는 이유로 약속 파토 내기",
+    "낮에 낮잠 2시간 이상 자기",
+    "쇼츠·릴스 무한 스와이프",
+    "필요 이상의 쇼핑 앱 둘러보기",
+    "기분 좋은 말에 바로 속기",
+    "아무 생각 없이 냉장고 문 열기",
+    "어제의 실수 다시 떠올리기",
+    "오늘의 일을 남에게 미루기",
+    "과식하고 속 더부룩하게 두기",
+    "뜬금없는 투자·코인 정보에 혹하기",
+    "말로 상처 줄 뻔한 농담",
+    "너무 늦게까지 깨어 있기",
+    "남의 말을 끝까지 듣지 않고 끊기",
+    "실망한 표정을 얼굴에 그대로 쓰기"
+  ];
+
+  function hash32(s) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  // Asia/Seoul(KST, DST 없음) 기준 오늘 날짜 정보
+  function seoulToday() {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    const y = kst.getUTCFullYear(), m = kst.getUTCMonth() + 1, d = kst.getUTCDate();
+    const wd = ["일", "월", "화", "수", "목", "금", "토"][kst.getUTCDay()];
+    const key = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const dayNum = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    return { key, y, m, d, wd, dayNum };
+  }
+  // 날짜가 하루 지날 때마다 각 풀을 한 칸씩(서로 다른 소수 보폭) 밀어 '매일 바뀜'을 보장
+  function dailyFortune(seedStr, today) {
+    const n = today.dayNum;
+    const li = (hash32(seedStr + "|L") + n * 7) % DAILY_LINES.length;
+    const di = (hash32(seedStr + "|D") + n * 11) % DAILY_DO.length;
+    const ai = (hash32(seedStr + "|A") + n * 13) % DAILY_AVOID.length;
+    return { line: DAILY_LINES[li], do: DAILY_DO[di], avoid: DAILY_AVOID[ai] };
+  }
+  function renderDailyFortune(nm, solarDate) {
+    const today = seoulToday();
+    const name = (nm || "홍길동").trim() || "홍길동";
+    const seed = `${name}|${solarDate || "1995-05-05"}`;
+    const f = dailyFortune(seed, today);
+    const dateText = `${today.m}월 ${today.d}일 (${today.wd})`;
+    const dateEl = $("daily-date"), lineEl = $("daily-line"), doEl = $("daily-do"), avoidEl = $("daily-avoid");
+    if (!dateEl || !lineEl || !doEl || !avoidEl) return;
+    dateEl.textContent = dateText;
+    lineEl.textContent = f.line;
+    doEl.textContent = f.do;
+    avoidEl.textContent = f.avoid;
+    window.__dailyFortune = { nm: name, solarDate: solarDate || "1995-05-05", key: today.key, dateText, line: f.line, do: f.do, avoid: f.avoid };
+  }
 
   const $ = (id) => document.getElementById(id);
   let state = {
@@ -1888,6 +2130,7 @@
     $("luck-watch").textContent = prof.watch;
 
     window.__currentResult = { nm, p, prof, lines, fBonus, moneyS, mentalS, peopleS };
+    renderDailyFortune(nm, solarDate);
     renderLottoGames(1, false);
     return true;
   }
@@ -2132,9 +2375,12 @@
     ctx.fillText(`행운 색: ${EL_COLOR[r.p.element] || "버건디"}   |   기회 달: ${r.prof.best}   |   피할 달: ${r.prof.watch}`, 140, 1140);
 
     ctx.fillStyle = "#FFF5E4";
-    ctx.font = "22px sans-serif";
+    ctx.font = "20px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("재미로 보는 2027 정미년 3줄 팩폭 사주  ·  clover4793.github.io/saju-2027", 540, 1272);
+    ctx.fillText("재미로 보는 2027 정미년 3줄 팩폭 사주", 540, 1249);
+    ctx.fillStyle = "#F2CE82";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(SHARE_CTA, 540, 1286);
 
     const url = c.toDataURL("image/png");
     const a = document.createElement("a");
@@ -3119,9 +3365,12 @@
 
     // Footer
     ctx.fillStyle = "#FFF5E4";
-    ctx.font = "22px sans-serif";
+    ctx.font = "20px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("재미로 보는 2027 정미년 팩폭 궁합  ·  clover4793.github.io/saju-2027", 540, 1284);
+    ctx.fillText("재미로 보는 2027 정미년 팩폭 궁합", 540, 1252);
+    ctx.fillStyle = "#F2CE82";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(SHARE_CTA, 540, 1288);
 
     const url = c.toDataURL("image/png");
     const a = document.createElement("a");
@@ -3138,7 +3387,7 @@
     const title = r && r.mode === "mbti" ? "2027 정미년 팩폭 MBTI 궁합" : "2027 정미년 팩폭 궁합";
     const head = r ? r.shareHead : title;
     const teaser = r ? r.lines.map((l, i) => `${i + 1}. ${shortLine(l, 36)}`).join("\n") : "";
-    const text = `${head}\n${teaser}\n\n👉 나랑 그 사람 2027 궁합도 뽑아보기`;
+    const text = `${head}\n${teaser}\n\n${SHARE_CTA}`;
 
     if (navigator.share) {
       try {
@@ -3149,7 +3398,7 @@
       }
     }
 
-    const full = `${text}\n${SHARE_URL}`;
+    const full = text;
     let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3422,7 +3671,7 @@
     const teaser = r
       ? r.lines.slice(0, 3).map((l, i) => `${i + 1}. ${shortLine(l, 36)}`).join("\n")
       : "1. 내년 돈복\n2. 피할 사람\n3. 당장 할 처방";
-    const text = `${head}\n${teaser}\n\n👉 내 2027 사주도 3줄로 뽑아보기`;
+    const text = `${head}\n${teaser}\n\n${SHARE_CTA}`;
 
     if (navigator.share) {
       try {
@@ -3433,7 +3682,7 @@
       }
     }
 
-    const full = `${text}\n${SHARE_URL}`;
+    const full = text;
     let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3465,6 +3714,45 @@
   }
 
   $("btn-share").addEventListener("click", () => { gcEvent("click/share-saju", "공유하기"); shareResult(); });
+
+  async function copyDailyFortune() {
+    const df = window.__dailyFortune;
+    if (!df) return;
+    const text = `📜 ${df.dateText} 오늘의 1줄 팩폭 운세 (${df.nm})\n“${df.line}”\n\n🍀 오늘의 행운 행동: ${df.do}\n🚫 오늘의 피할 것: ${df.avoid}\n\n${SHARE_CTA}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch (e) { copied = false; }
+    }
+    showToast(copied ? "오늘의 운세를 복사했어요!" : "주소창의 링크를 복사해서 공유해 주세요!");
+  }
+
+  $("btn-daily-luck").addEventListener("click", () => { gcEvent("click/daily-luck", "오늘의 운세 복사"); copyDailyFortune(); });
+
+  // 탭으로 돌아왔을 때 날짜가 바뀌었으면 오늘의 운세를 새로 그림
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    const cur = window.__dailyFortune;
+    if (cur && cur.key !== seoulToday().key) renderDailyFortune(cur.nm, cur.solarDate);
+  });
 
   $("btn-another").addEventListener("click", () => {
     const inp = $("inp-name");
