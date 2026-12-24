@@ -2595,6 +2595,9 @@
     const isCompat = tab === "compat";
     $("tab-saju").setAttribute("aria-selected", isCompat ? "false" : "true");
     $("tab-compat").setAttribute("aria-selected", isCompat ? "true" : "false");
+    // 스와이프 전환용 클래스는 탭을 옮길 때마다 정리 (남아 있으면 다시 열 때 방향 애니메이션이 재생됨)
+    $("pane-saju").classList.remove("swipe-next", "swipe-prev");
+    $("pane-compat").classList.remove("swipe-next", "swipe-prev");
     $("pane-saju").classList.toggle("hidden", isCompat);
     $("pane-compat").classList.toggle("hidden", !isCompat);
     if (isCompat) {
@@ -2657,12 +2660,9 @@
     function onTouchCancel() { touchId = null; skip = false; }
 
     function switchTabBySwipe(tab, dirClass) {
-      const panes = [$("pane-saju"), $("pane-compat")];
-      for (let i = 0; i < panes.length; i++) panes[i].classList.remove("swipe-next", "swipe-prev");
+      setTab(tab);
       const shown = tab === "compat" ? $("pane-compat") : $("pane-saju");
       shown.classList.add(dirClass);
-      setTab(tab);
-      setTimeout(() => shown.classList.remove(dirClass), 240);
     }
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
