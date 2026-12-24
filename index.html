@@ -2591,7 +2591,12 @@
     compat.isLeap = compat.calType === "lunar" ? $("inp-leap2").checked : false;
   }
 
+  // 현재 표시 중인 탭 (초기 표시는 HTML과 같이 '사주')
+  let currentTab = "saju";
+
   function setTab(tab) {
+    const tabChanged = currentTab !== tab;
+    currentTab = tab;
     const isCompat = tab === "compat";
     $("tab-saju").setAttribute("aria-selected", isCompat ? "false" : "true");
     $("tab-compat").setAttribute("aria-selected", isCompat ? "true" : "false");
@@ -2607,6 +2612,8 @@
         if (renderCompat(true)) compat.generated = true;
       }
     }
+    // 실제로 다른 탭으로 바뀌었을 때만 화면 맨 위로 (초기 로드·같은 탭 재클릭 시 점프 방지)
+    if (tabChanged && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   // 좌우 스와이프로 '내 2027 사주' ↔ '팩폭 궁합' 탭 전환
