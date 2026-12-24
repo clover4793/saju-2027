@@ -771,8 +771,21 @@
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  /* 좌우 스와이프로 탭을 넘길 때: 새 탭이 손가락 진행 방향에서 짧게 미끄러져 들어옴 */
+  .pane.swipe-next:not(.hidden) > .slip { animation: paneInNext 0.22s ease both; }
+  .pane.swipe-prev:not(.hidden) > .slip { animation: paneInPrev 0.22s ease both; }
+  @keyframes paneInNext {
+    from { opacity: 0; transform: translateX(22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes paneInPrev {
+    from { opacity: 0; transform: translateX(-22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pane:not(.hidden) > .slip { animation: none; }
+    .pane:not(.hidden) > .slip,
+    .pane.swipe-next:not(.hidden) > .slip,
+    .pane.swipe-prev:not(.hidden) > .slip { animation: none; }
   }
 
   /* ===== 팩폭 궁합 ===== */
@@ -2593,6 +2606,70 @@
     }
   }
 
+  // 좌우 스와이프로 '내 2027 사주' ↔ '팩폭 궁합' 탭 전환
+  // (탭 버튼 클릭과 똑같이 setTab()을 호출해 상태를 100% 동일하게 유지)
+  function initTabSwipe() {
+    const EDGE = 28;      // 화면 양끝 뒤로가기 제스처 구간
+    const MIN_DX = 65;    // 전환에 필요한 최소 가로 이동 거리(px)
+    const SLOPE = 1.5;    // 가로 이동이 세로 이동의 1.5배를 넘어야 함
+    const IGNORE_SEL = "input, select, textarea, [contenteditable]";
+    let startX = 0, startY = 0, touchId = null, skip = false;
+
+    function modalOpen() {
+      const m = $("modal");
+      return !!(m && m.classList.contains("open"));
+    }
+
+    function onTouchStart(e) {
+      touchId = null;
+      skip = false;
+      if (!e.touches || e.touches.length !== 1) { skip = true; return; }
+      if (modalOpen()) { skip = true; return; }
+      const t = e.touches[0];
+      const x = t.clientX;
+      if (x < EDGE || x > window.innerWidth - EDGE) { skip = true; return; }
+      const el = e.target;
+      if (el && typeof el.closest === "function" && el.closest(IGNORE_SEL)) { skip = true; return; }
+      startX = x;
+      startY = t.clientY;
+      touchId = t.identifier;
+    }
+
+    function onTouchEnd(e) {
+      if (skip || touchId === null) { touchId = null; skip = false; return; }
+      const id = touchId;
+      touchId = null;
+      let t = null;
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === id) { t = e.changedTouches[i]; break; }
+      }
+      if (!t || modalOpen()) return;
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dx) < MIN_DX) return;
+      if (Math.abs(dx) <= Math.abs(dy) * SLOPE) return;
+      const onCompat = $("tab-compat").getAttribute("aria-selected") === "true";
+      // 왼쪽으로 밀기(dx < 0): 사주 → 궁합 / 오른쪽으로 밀기(dx > 0): 궁합 → 사주
+      if (dx < 0 && !onCompat) switchTabBySwipe("compat", "swipe-next");
+      else if (dx > 0 && onCompat) switchTabBySwipe("saju", "swipe-prev");
+    }
+
+    function onTouchCancel() { touchId = null; skip = false; }
+
+    function switchTabBySwipe(tab, dirClass) {
+      const panes = [$("pane-saju"), $("pane-compat")];
+      for (let i = 0; i < panes.length; i++) panes[i].classList.remove("swipe-next", "swipe-prev");
+      const shown = tab === "compat" ? $("pane-compat") : $("pane-saju");
+      shown.classList.add(dirClass);
+      setTab(tab);
+      setTimeout(() => shown.classList.remove(dirClass), 240);
+    }
+
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
+    document.addEventListener("touchend", onTouchEnd, { passive: true });
+    document.addEventListener("touchcancel", onTouchCancel, { passive: true });
+  }
+
   function fitFontSize(ctx, text, maxW, base, weight) {
     let size = base;
     ctx.font = `${weight} ${size}px sans-serif`;
@@ -2784,6 +2861,7 @@
     // Top tabs
     $("tab-saju").addEventListener("click", () => setTab("saju"));
     $("tab-compat").addEventListener("click", () => setTab("compat"));
+    initTabSwipe();
 
     $("btn-edit-me").addEventListener("click", () => {
       setTab("saju");
