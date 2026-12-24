@@ -1235,6 +1235,14 @@
 
 <script>
 (function(){
+  // GoatCounter 클릭 이벤트 헬퍼 (count.js가 없거나 차단돼도 조용히 무시)
+  function gcEvent(path, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: path, title: title || path, event: true });
+      }
+    } catch (e) {}
+  }
   const STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
   const STEMS_HJ = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
   const BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
@@ -2886,11 +2894,12 @@
         return;
       }
       compat.generated = true;
+      gcEvent(compatMode === "mbti" ? "click/match-mbti" : "click/match-saju", compatMode === "mbti" ? "MBTI 궁합 보기" : "사주 궁합 보기");
       showToast(compatMode === "mbti" ? "MBTI 궁합 팩폭 뽑았어요!" : "궁합 팩폭 뽑았어요!");
     });
 
-    $("btn-compat-share").addEventListener("click", shareCompat);
-    $("btn-compat-save").addEventListener("click", drawCompatCard);
+    $("btn-compat-share").addEventListener("click", () => { gcEvent("click/share-match", "궁합 공유하기"); shareCompat(); });
+    $("btn-compat-save").addEventListener("click", () => { gcEvent("click/save-match", "궁합 카드 저장"); drawCompatCard(); });
   }
 
   // Events
@@ -2953,6 +2962,7 @@
       return;
     }
     saveInputAndHistory();
+    gcEvent("click/saju-view", "사주 풀이 보기");
     showToast("2027 팩폭 새로 뽑았어요!");
   });
 
@@ -2963,7 +2973,7 @@
     saveInputAndHistory();
   });
 
-  $("btn-save-img").addEventListener("click", drawShareCard);
+  $("btn-save-img").addEventListener("click", () => { gcEvent("click/save-saju", "결과 카드 저장"); drawShareCard(); });
 
   function shortLine(s, max) {
     const t = String(s || "").trim();
@@ -3019,7 +3029,7 @@
     }
   }
 
-  $("btn-share").addEventListener("click", shareResult);
+  $("btn-share").addEventListener("click", () => { gcEvent("click/share-saju", "공유하기"); shareResult(); });
 
   $("btn-another").addEventListener("click", () => {
     const inp = $("inp-name");
@@ -3029,6 +3039,7 @@
   });
 
   $("btn-remind").addEventListener("click", () => {
+    gcEvent("click/notify-toggle", "오픈 알림 찜하기");
     let saved = false;
     try { saved = localStorage.getItem(KEY_REMIND) === "1"; } catch(e){}
     try {
@@ -3040,11 +3051,13 @@
   });
 
   $("btn-pay").addEventListener("click", () => {
+    gcEvent("click/pay-990-saju", "전체 풀이 열기 990원");
     $("modal-body").innerHTML = MODAL_BODY_SAJU;
     $("modal").classList.add("open");
   });
 
   $("btn-pay-compat").addEventListener("click", () => {
+    gcEvent("click/pay-990-match", "전체 궁합 열기 990원");
     $("modal-body").innerHTML = MODAL_BODY_COMPAT;
     $("modal").classList.add("open");
   });
@@ -3055,11 +3068,13 @@
   });
 
   $("btn-lotto-free").addEventListener("click", () => {
+    gcEvent("click/lotto-free", "행운 1게임 무료");
     renderLottoGames(1, false);
     showToast("행운 1게임 새로 뽑았어요!");
   });
 
   $("btn-lotto-paid").addEventListener("click", () => {
+    gcEvent("click/pay-990-lotto", "로또 5게임 990원");
     renderLottoGames(5, true);
     showToast("정식 오픈 전이라 5게임을 무료 미리보기로 열었어요!");
   });
@@ -3069,5 +3084,6 @@
   initCompat();
 })();
 </script>
+<script data-goatcounter="https://saju2027.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
